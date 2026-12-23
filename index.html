@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="metaThemeColor" name="theme-color" content="#0E0F11" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="قطّة العزبة" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230E0F11'/%3E%3Crect x='4' y='4' width='92' height='92' rx='20' fill='none' stroke='%23D4AF63' stroke-opacity='0.45' stroke-width='3'/%3E%3Cg fill='none' stroke='%23D4AF63' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' transform='translate(18,18) scale(2.66)'%3E%3Cpath d='M12 3L4 8v8l8 5 8-5V8l-8-5z'/%3E%3Cpath d='M12 12l8-4'/%3E%3Cpath d='M12 12v9'/%3E%3Cpath d='M12 12L4 8'/%3E%3C/g%3E%3C/svg%3E" />
   <title>قطّة العزبة — قل الكلافة</title>
   <!-- Google Font: IBM Plex Sans Arabic -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1337,6 +1343,278 @@
       color: var(--accent);
     }
 
+    /* ==========================================================================
+       Additions: Week Pill, Quick Members, Room Warning, Season Summary, Admin Week Row
+       ========================================================================== */
+    .week-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: default;
+    }
+
+    .week-pill strong {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .week-pill .week-edit-icon {
+      display: none;
+      opacity: 0.8;
+    }
+
+    .week-pill.editable {
+      cursor: pointer;
+    }
+
+    .week-pill.editable:hover {
+      border-color: var(--accent);
+      background: var(--surface-elevated);
+    }
+
+    .week-pill.editable .week-edit-icon {
+      display: inline-block;
+    }
+
+    .room-warning {
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--rose-soft);
+      border: 1px solid rgba(224, 122, 95, 0.4);
+      color: var(--rose);
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .room-warning svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .quick-members-wrap {
+      margin-bottom: 14px;
+    }
+
+    .quick-members-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .quick-members {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .member-chip {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .member-chip:hover {
+      border-color: var(--border-accent);
+      color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    .member-chip.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 700;
+    }
+
+    .admin-week-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .admin-week-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .admin-week-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-week-input {
+      width: 78px;
+      height: 38px;
+      padding: 0 8px;
+      text-align: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .admin-week-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .admin-week-save {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .admin-week-save:hover {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .season-card {
+      background: linear-gradient(160deg, var(--accent-soft) 0%, var(--surface) 58%);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .season-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .season-stat-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      text-align: center;
+    }
+
+    .season-stat-box.wide {
+      grid-column: 1 / -1;
+      border-color: var(--border-accent);
+    }
+
+    .season-stat-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .season-stat-value {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .season-stat-box.wide .season-stat-value {
+      color: var(--accent);
+    }
+
+    .season-stat-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .season-people-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .season-people-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .season-person-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      margin-bottom: 4px;
+    }
+
+    .season-person-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .season-person-val {
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .season-bar {
+      height: 7px;
+      border-radius: var(--radius-full);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .season-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: inherit;
+      transition: width 300ms ease;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -1374,6 +1652,15 @@
           </svg>
         </button>
 
+        <button id="weekBadgeBtn" class="week-pill" type="button" title="رقم الأسبوع الحالي">
+          <span>الأسبوع</span>
+          <strong id="weekNumberText" class="tabular">11</strong>
+          <svg class="week-edit-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+          </svg>
+        </button>
+
         <button id="adminToggleBtn" class="admin-btn" type="button">
           <svg id="adminLockIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
@@ -1383,6 +1670,15 @@
         </button>
       </div>
     </header>
+
+    <div id="roomWarningBanner" class="room-warning hidden" role="alert">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+        <line x1="12" y1="9" x2="12" y2="13" />
+        <line x1="12" y1="17" x2="12.01" y2="17" />
+      </svg>
+      <span>تنبيه: كود الغرفة في الرابط أقصر من 12 حرفًا، لذلك قد تُرفض القراءة والحفظ. افتح الرابط الكامل المثبّت في قروب العزبة.</span>
+    </div>
 
     <!-- ==================== Top Tabs ==================== -->
     <nav class="tabs" aria-label="التنقل الرئيسي">
@@ -1423,10 +1719,18 @@
         </div>
 
         <form id="addForm" novalidate>
+          <div class="quick-members-wrap">
+            <div class="quick-members-label">
+              <span>اختيار سريع</span>
+              <span style="font-size:0.71rem;opacity:0.8;">أو اكتب اسمًا جديدًا بالأسفل</span>
+            </div>
+            <div id="quickMembersBar" class="quick-members" role="group" aria-label="اختيار سريع للأسماء"></div>
+          </div>
+
           <div class="add-form-grid">
             <div class="field">
               <label for="nameInput">الاسم</label>
-              <input id="nameInput" class="input" type="text" placeholder="مثال: فيصل إكرام" list="memberSuggestions" autocomplete="off" enterkeyhint="next" />
+              <input id="nameInput" class="input" type="text" placeholder="اختر من الأعلى أو اكتب الاسم" list="memberSuggestions" autocomplete="off" enterkeyhint="next" />
               <datalist id="memberSuggestions"></datalist>
             </div>
             <div class="field">
@@ -1643,6 +1947,14 @@
           </div>
         </div>
 
+        <div class="admin-week-bar">
+          <label class="admin-week-label" for="adminWeekInput">رقم الأسبوع الحالي:</label>
+          <div class="admin-week-controls">
+            <input id="adminWeekInput" class="admin-week-input tabular" type="number" min="1" step="1" value="11" inputmode="numeric" />
+            <button id="saveWeekBtn" class="admin-week-save" type="button">حفظ الأسبوع</button>
+          </div>
+        </div>
+
         <div class="admin-panel-grid">
           <button id="tbArchiveResetBtn" class="admin-action-btn primary-soft" type="button">
             أرشفة وتصفير الأسبوع
@@ -1666,6 +1978,7 @@
 
     <!-- ==================== TAB 2: الأرشيف ==================== -->
     <main id="archiveView" class="hidden">
+      <section id="seasonSummaryCard" class="season-card hidden" aria-label="ملخص الموسم"></section>
       <div id="archiveListContainer"></div>
       <div id="archiveDetailContainer" class="hidden"></div>
     </main>
@@ -1747,13 +2060,32 @@
       <h3 class="modal-title">أرشفة وتصفير الأسبوع</h3>
       <p class="modal-desc">تُحفظ نسخة كاملة من مصاريف الأسبوع الحالي والنتائج في الأرشيف، ثم تُصفّر القائمة لبداية دورة جديدة.</p>
       <div class="field">
-        <label for="archiveTitleInput">عنوان الأسبوع (اختياريًا)</label>
-        <input id="archiveTitleInput" class="input" type="text" placeholder="مثال: الأسبوع الأول - جمعة 25 ديسمبر" />
+        <label for="archiveTitleInput">عنوان الأسبوع</label>
+        <input id="archiveTitleInput" class="input" type="text" placeholder="قطة العزبة الأسبوع الـ 11" />
       </div>
+      <div id="archiveNextWeekHint" class="modal-hint">بعد الأرشفة والتصفير سيزيد رقم الأسبوع تلقائيًا.</div>
       <div class="modal-actions">
         <button id="archiveCancelBtn" class="btn-secondary" style="height:44px;border-radius:var(--radius-sm);" type="button">إلغاء</button>
         <button id="archiveConfirmBtn" class="btn-primary" style="height:44px;">أرشفة وتصفير</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== Week Number Modal (Admin) ==================== -->
+  <div id="weekModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="weekModalTitle">
+    <div class="modal-box">
+      <h3 id="weekModalTitle" class="modal-title">تعديل رقم الأسبوع</h3>
+      <p class="modal-desc">حدد رقم الأسبوع الحالي لبداية الدورة. وعند كل «أرشفة وتصفير» سيزيد الرقم تلقائيًا بمقدار 1.</p>
+      <form id="weekModalForm" novalidate>
+        <div class="field">
+          <label for="weekModalInput">رقم الأسبوع</label>
+          <input id="weekModalInput" class="input tabular" type="number" min="1" step="1" inputmode="numeric" style="text-align:center;font-weight:700;" />
+        </div>
+        <div class="modal-actions">
+          <button id="weekModalCancelBtn" class="btn-secondary" style="height:44px;border-radius:var(--radius-sm);" type="button">إلغاء</button>
+          <button type="submit" class="btn-primary" style="height:44px;">حفظ</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1803,10 +2135,25 @@
       FIREBASE_CONFIG.projectId
     );
 
-    const roomId = new URLSearchParams(window.location.search).get("room") || "ezba-default-room-001";
+    const rawRoomParam = new URLSearchParams(window.location.search).get("room");
+    const roomId = (rawRoomParam && rawRoomParam.trim()) ? rawRoomParam.trim() : "ezba-default-room-001";
     const LOCAL_KEY = `qattat_ezba_v4_${roomId}`;
     const THEME_KEY = "qattat_ezba_theme_v4";
     const LOCAL_PASS_KEY = "qattat_ezba_admin_pass_v4";
+
+    // الأسبوع الافتراضي لبداية الدورة والأسماء الثابتة للاختيار السريع
+    const DEFAULT_WEEK_NUMBER = 11;
+    const QUICK_MEMBERS = [
+      "أبو فهد",
+      "معاذ",
+      "عم عبدالله",
+      "سالم",
+      "علي",
+      "عبدالله",
+      "سليمان",
+      "ياسر",
+      "محمد"
+    ];
 
     /* ==========================================================================
        الحالة العامة (State)
@@ -1820,6 +2167,7 @@
       collectorMode: "abuFahad", // "abuFahad" | "highest"
       tiedCollectorId: null,
       roundingMode: "exact", // "exact" | "half"
+      weekNumber: DEFAULT_WEEK_NUMBER,
       showResults: false,
       isAdmin: false,
       expandedMembers: new Set(),
@@ -1888,21 +2236,48 @@
       }
     }
 
-    function cleanDisplayName(name) {
-      return String(name || "").trim().replace(/\s+/g, " ");
-    }
-
     function normalizeArabicKey(name) {
-      return cleanDisplayName(name)
-        .replace(/[\u064B-\u065F\u0670]/g, "")
-        .replace(/[أإآٱ]/g, "ا")
-        .replace(/\s+/g, " ")
+      return String(name || "")
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "") // إزالة التشكيل والشدة والتطويل
+        .replace(/[أإآٱ]/g, "ا")                        // توحيد الهمزات والألف
+        .replace(/ى/g, "ي")                             // على -> علي
+        .replace(/ة/g, "ه")                             // توحيد التاء المربوطة
+        .replace(/\s+/g, " ")                          // توحيد المسافات
+        .trim()
+        .replace(/(^|\s)عبد\s+/g, "$1عبد")            // عبد الله -> عبدالله | عم عبد الله -> عم عبدالله
+        .replace(/(^|\s)ابو\s+/g, "$1ابو")            // ابو فهد / ابوفهد -> مفتاح واحد
         .toLowerCase();
     }
 
+    const MEMBER_KEY_MAP = new Map(
+      QUICK_MEMBERS.map(name => [normalizeArabicKey(name), name])
+    );
+
+    function cleanDisplayName(name) {
+      const cleaned = String(name || "")
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (!cleaned) return "";
+      const key = normalizeArabicKey(cleaned);
+      return MEMBER_KEY_MAP.get(key) || cleaned;
+    }
+
     function isAbuFahadKey(name) {
-      const compact = normalizeArabicKey(name).replace(/\s+/g, "");
-      return compact === "ابوفهد";
+      return normalizeArabicKey(name) === "ابوفهد";
+    }
+
+    function sanitizeWeekNumber(val) {
+      const n = Math.floor(Number(normalizeDigits(String(val ?? ""))));
+      return Number.isFinite(n) && n >= 1 ? n : DEFAULT_WEEK_NUMBER;
+    }
+
+    function getCurrentWeekNumber() {
+      return sanitizeWeekNumber(state.weekNumber ?? DEFAULT_WEEK_NUMBER);
+    }
+
+    function getWeekArchiveTitle(weekNum) {
+      return `قطة العزبة الأسبوع الـ ${sanitizeWeekNumber(weekNum)}`;
     }
 
     /* ==========================================================================
@@ -1911,8 +2286,8 @@
     function getGroupedMembers() {
       const map = new Map();
       for (const entry of state.entries) {
-        const displayName = cleanDisplayName(entry.name);
-        const key = normalizeArabicKey(displayName);
+        const key = normalizeArabicKey(entry.name);
+        const displayName = MEMBER_KEY_MAP.get(key) || cleanDisplayName(entry.name);
         if (!map.has(key)) {
           map.set(key, { key, name: displayName, totalHalalas: 0, entries: [], days: [] });
         }
@@ -1999,8 +2374,12 @@
     function buildWhatsAppSummary(snapshot) {
       const cName = snapshot.collectorName;
       const modeText = snapshot.roundingMode === "half" ? "تقريب لأقرب نصف ريال" : "بالهللات";
+      const titleLine = snapshot.title
+        ? snapshot.title
+        : (snapshot.weekNumber ? getWeekArchiveTitle(snapshot.weekNumber) : "");
       const lines = [
         `قطّة العزبة — قل الكلافة`,
+        ...(titleLine ? [titleLine] : []),
         `التاريخ: ${formatDateAr(snapshot.createdAt || Date.now())}`,
         `عدد الأشخاص: ${snapshot.count}`,
         `الإجمالي: ${formatHalalas(snapshot.totalHalalas)} ر.س`,
@@ -2066,6 +2445,7 @@
         if (data.collectorMode) state.collectorMode = data.collectorMode;
         if (data.tiedCollectorId) state.tiedCollectorId = data.tiedCollectorId;
         if (data.roundingMode) state.roundingMode = data.roundingMode;
+        if (data.weekNumber !== undefined) state.weekNumber = sanitizeWeekNumber(data.weekNumber);
       } catch (e) {
         console.warn("تعذّر قراءة البيانات المحلية:", e);
       }
@@ -2079,7 +2459,8 @@
           archives: state.archives,
           collectorMode: state.collectorMode,
           tiedCollectorId: state.tiedCollectorId,
-          roundingMode: state.roundingMode
+          roundingMode: state.roundingMode,
+          weekNumber: getCurrentWeekNumber()
         }));
       } catch (e) {
         console.warn("تعذّر الحفظ المحلي:", e);
@@ -2123,6 +2504,7 @@
             if (d.collectorMode) state.collectorMode = d.collectorMode;
             if (d.tiedCollectorId !== undefined) state.tiedCollectorId = d.tiedCollectorId;
             if (d.roundingMode) state.roundingMode = d.roundingMode;
+            if (d.weekNumber !== undefined) state.weekNumber = sanitizeWeekNumber(d.weekNumber);
             render();
           }
         }, () => setSyncStatus("offline", "غير متصل"));
@@ -2191,6 +2573,7 @@
             collectorMode: state.collectorMode,
             tiedCollectorId: state.tiedCollectorId || null,
             roundingMode: state.roundingMode,
+            weekNumber: getCurrentWeekNumber(),
             updatedAt: Date.now()
           }, { merge: true });
         } catch (e) {
@@ -2198,6 +2581,41 @@
         }
       } else {
         saveLocal();
+      }
+    }
+
+    async function saveWeekNumber(newWeek) {
+      const parsed = Math.floor(Number(normalizeDigits(String(newWeek ?? ""))));
+      if (!Number.isFinite(parsed) || parsed < 1) {
+        showToast("أدخل رقم أسبوع صحيح (1 أو أكثر)");
+        return false;
+      }
+      const prevWeek = getCurrentWeekNumber();
+      if (IS_CLOUD && db && fb) {
+        try {
+          await fb.setDoc(fb.doc(db, "rooms", roomId), {
+            weekNumber: parsed,
+            updatedAt: Date.now()
+          }, { merge: true });
+          state.weekNumber = parsed;
+          renderWeekBadge();
+          showToast(`تم تحديث رقم الأسبوع إلى ${parsed}`);
+          return true;
+        } catch (err) {
+          console.error("Failed to save weekNumber:", err);
+          state.weekNumber = prevWeek;
+          renderWeekBadge();
+          showToast(err?.code === "permission-denied"
+            ? "تعديل رقم الأسبوع متاح لحساب الأدمن فقط"
+            : "تعذّر حفظ رقم الأسبوع، تأكد من الاتصال");
+          return false;
+        }
+      } else {
+        state.weekNumber = parsed;
+        saveLocal();
+        renderWeekBadge();
+        showToast(`تم تحديث رقم الأسبوع إلى ${parsed}`);
+        return true;
       }
     }
 
@@ -2211,10 +2629,13 @@
         showToast("أبو فهد مب في العزبة هذه الدورة");
         return;
       }
+      const currentWeek = getCurrentWeekNumber();
+      const nextWeek = currentWeek + 1;
       const weekId = "w_" + Date.now();
       const snapshot = {
         id: weekId,
-        title: cleanDisplayName(title) || `أسبوع ${formatDateAr(Date.now())}`,
+        weekNumber: currentWeek,
+        title: cleanDisplayName(title) || getWeekArchiveTitle(currentWeek),
         createdAt: Date.now(),
         collectorName: res.collector.name,
         collectorPaidHalalas: res.collector.totalHalalas,
@@ -2231,51 +2652,138 @@
         roundingDiff: res.roundingDiff
       };
 
-      if (IS_CLOUD && db && fb) {
-        const batch = fb.writeBatch(db);
-        batch.set(fb.doc(db, "rooms", roomId, "archives", weekId), snapshot);
-        for (const e of state.entries) {
-          batch.delete(fb.doc(db, "rooms", roomId, "entries", e.id));
+      try {
+        if (IS_CLOUD && db && fb) {
+          const batch = fb.writeBatch(db);
+          batch.set(fb.doc(db, "rooms", roomId, "archives", weekId), snapshot);
+          for (const e of state.entries) {
+            batch.delete(fb.doc(db, "rooms", roomId, "entries", e.id));
+          }
+          batch.set(fb.doc(db, "rooms", roomId), {
+            weekNumber: nextWeek,
+            collectorMode: state.collectorMode,
+            tiedCollectorId: state.tiedCollectorId || null,
+            roundingMode: state.roundingMode,
+            updatedAt: Date.now()
+          }, { merge: true });
+          await batch.commit();
+        } else {
+          state.archives.unshift(snapshot);
+          state.entries = [];
         }
-        await batch.commit();
-      } else {
-        state.archives.unshift(snapshot);
-        state.entries = [];
+        state.weekNumber = nextWeek;
+        state.showResults = false;
+        state.expandedMembers.clear();
         saveLocal();
+        render();
+        showToast(`تمت الأرشفة والتصفير — بدأ الأسبوع الـ ${nextWeek}`);
+      } catch (err) {
+        console.error("Archive and reset failed:", err);
+        showToast(err?.code === "permission-denied"
+          ? "الأرشفة والتصفير متاحة لحساب الأدمن فقط"
+          : "تعذّرت الأرشفة، تأكد من الاتصال وحاول مجددًا");
       }
-      state.showResults = false;
-      state.expandedMembers.clear();
-      render();
-      showToast("تمت الأرشفة وتصفير الأسبوع");
     }
 
     async function resetWithoutArchive() {
-      if (IS_CLOUD && db && fb) {
-        const batch = fb.writeBatch(db);
-        for (const e of state.entries) {
-          batch.delete(fb.doc(db, "rooms", roomId, "entries", e.id));
+      try {
+        if (IS_CLOUD && db && fb) {
+          const batch = fb.writeBatch(db);
+          for (const e of state.entries) {
+            batch.delete(fb.doc(db, "rooms", roomId, "entries", e.id));
+          }
+          await batch.commit();
+        } else {
+          state.entries = [];
+          saveLocal();
         }
-        await batch.commit();
-      } else {
-        state.entries = [];
-        saveLocal();
+        state.showResults = false;
+        state.expandedMembers.clear();
+        render();
+        showToast("تم تصفير القطة");
+      } catch (err) {
+        console.error("Reset failed:", err);
+        showToast(err?.code === "permission-denied"
+          ? "تصفير القطة متاح لحساب الأدمن فقط"
+          : "تعذّر تصفير القطة، تأكد من الاتصال");
       }
-      state.showResults = false;
-      state.expandedMembers.clear();
-      render();
-      showToast("تم تصفير القطة");
     }
 
     async function deleteArchive(weekId) {
-      if (IS_CLOUD && db && fb) {
-        await fb.deleteDoc(fb.doc(db, "rooms", roomId, "archives", weekId));
-      } else {
-        state.archives = state.archives.filter(a => a.id !== weekId);
-        saveLocal();
+      try {
+        if (IS_CLOUD && db && fb) {
+          await fb.deleteDoc(fb.doc(db, "rooms", roomId, "archives", weekId));
+        } else {
+          state.archives = state.archives.filter(a => a.id !== weekId);
+          saveLocal();
+        }
+        state.selectedArchiveId = null;
+        render();
+        showToast("تم حذف السجل من الأرشيف");
+      } catch (err) {
+        console.error("Delete archive failed:", err);
+        showToast(err?.code === "permission-denied"
+          ? "حذف الأرشيف متاح لحساب الأدمن فقط"
+          : "تعذّر حذف السجل، تأكد من الاتصال");
       }
-      state.selectedArchiveId = null;
-      render();
-      showToast("تم حذف السجل من الأرشيف");
+    }
+
+    // استعادة نسخة احتياطية سحابيًا على دفعات (أقصى حد 400 عملية في الدفعة الواحدة)
+    async function restoreBackupToCloud(data) {
+      const ops = [];
+      const newEntries = Array.isArray(data.entries) ? data.entries : null;
+      const newArchives = Array.isArray(data.archives) ? data.archives : null;
+
+      if (newEntries) {
+        for (const e of state.entries) {
+          if (e.id) ops.push({ type: "delete", ref: fb.doc(db, "rooms", roomId, "entries", e.id) });
+        }
+        for (const e of newEntries) {
+          const id = e.id ? String(e.id) : uid();
+          ops.push({
+            type: "set",
+            ref: fb.doc(db, "rooms", roomId, "entries", id),
+            data: {
+              name: cleanDisplayName(e.name) || "بدون اسم",
+              amountHalalas: Math.max(0, Math.round(Number(e.amountHalalas) || 0)),
+              day: typeof e.day === "string" ? e.day : "",
+              createdAt: Number.isFinite(Number(e.createdAt)) ? Number(e.createdAt) : Date.now()
+            }
+          });
+        }
+      }
+
+      if (newArchives) {
+        for (const a of state.archives) {
+          if (a.id) ops.push({ type: "delete", ref: fb.doc(db, "rooms", roomId, "archives", a.id) });
+        }
+        for (const a of newArchives) {
+          const id = a.id ? String(a.id) : ("w_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6));
+          ops.push({
+            type: "set",
+            ref: fb.doc(db, "rooms", roomId, "archives", id),
+            data: { ...a, id }
+          });
+        }
+      }
+
+      const roomMeta = { updatedAt: Date.now() };
+      if (data.weekNumber !== undefined) roomMeta.weekNumber = sanitizeWeekNumber(data.weekNumber);
+      if (data.collectorMode) roomMeta.collectorMode = data.collectorMode;
+      if (data.tiedCollectorId !== undefined) roomMeta.tiedCollectorId = data.tiedCollectorId || null;
+      if (data.roundingMode) roomMeta.roundingMode = data.roundingMode;
+      ops.push({ type: "merge", ref: fb.doc(db, "rooms", roomId), data: roomMeta });
+
+      for (let i = 0; i < ops.length; i += 400) {
+        const chunk = ops.slice(i, i + 400);
+        const batch = fb.writeBatch(db);
+        for (const op of chunk) {
+          if (op.type === "delete") batch.delete(op.ref);
+          else if (op.type === "set") batch.set(op.ref, op.data);
+          else if (op.type === "merge") batch.set(op.ref, op.data, { merge: true });
+        }
+        await batch.commit();
+      }
     }
 
     /* ==========================================================================
@@ -2286,6 +2794,10 @@
       syncText: document.getElementById("syncText"),
       themeToggleBtn: document.getElementById("themeToggleBtn"),
       themeIcon: document.getElementById("themeIcon"),
+      metaThemeColor: document.getElementById("metaThemeColor"),
+      weekBadgeBtn: document.getElementById("weekBadgeBtn"),
+      weekNumberText: document.getElementById("weekNumberText"),
+      roomWarningBanner: document.getElementById("roomWarningBanner"),
       adminToggleBtn: document.getElementById("adminToggleBtn"),
       adminLockIcon: document.getElementById("adminLockIcon"),
       adminBtnText: document.getElementById("adminBtnText"),
@@ -2295,6 +2807,8 @@
       archiveCountBadge: document.getElementById("archiveCountBadge"),
 
       adminPanel: document.getElementById("adminPanel"),
+      adminWeekInput: document.getElementById("adminWeekInput"),
+      saveWeekBtn: document.getElementById("saveWeekBtn"),
       adminLockOutBtn: document.getElementById("adminLockOutBtn"),
       tbArchiveResetBtn: document.getElementById("tbArchiveResetBtn"),
       tbResetOnlyBtn: document.getElementById("tbResetOnlyBtn"),
@@ -2310,6 +2824,7 @@
       stripShare: document.getElementById("stripShare"),
 
       addForm: document.getElementById("addForm"),
+      quickMembersBar: document.getElementById("quickMembersBar"),
       nameInput: document.getElementById("nameInput"),
       amountInput: document.getElementById("amountInput"),
       memberSuggestions: document.getElementById("memberSuggestions"),
@@ -2358,6 +2873,7 @@
       cfExplanation: document.getElementById("cfExplanation"),
       copySummaryBtn: document.getElementById("copySummaryBtn"),
 
+      seasonSummaryCard: document.getElementById("seasonSummaryCard"),
       archiveListContainer: document.getElementById("archiveListContainer"),
       archiveDetailContainer: document.getElementById("archiveDetailContainer"),
 
@@ -2384,8 +2900,14 @@
 
       archiveModal: document.getElementById("archiveModal"),
       archiveTitleInput: document.getElementById("archiveTitleInput"),
+      archiveNextWeekHint: document.getElementById("archiveNextWeekHint"),
       archiveCancelBtn: document.getElementById("archiveCancelBtn"),
       archiveConfirmBtn: document.getElementById("archiveConfirmBtn"),
+
+      weekModal: document.getElementById("weekModal"),
+      weekModalForm: document.getElementById("weekModalForm"),
+      weekModalInput: document.getElementById("weekModalInput"),
+      weekModalCancelBtn: document.getElementById("weekModalCancelBtn"),
 
       confirmModal: document.getElementById("confirmModal"),
       confirmTitle: document.getElementById("confirmTitle"),
@@ -2414,19 +2936,28 @@
     }
 
     function copyText(text) {
-      try {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.top = "-9999px";
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-        showToast("تم نسخ ملخص القطة");
-      } catch {
-        showToast("تعذّر النسخ، حاول مرة أخرى");
+      const fallback = () => {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("تم نسخ ملخص القطة");
+        } catch {
+          showToast("تعذّر النسخ، حاول مرة أخرى");
+        }
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast("تم نسخ ملخص القطة"))
+          .catch(fallback);
+      } else {
+        fallback();
       }
     }
 
@@ -2458,9 +2989,43 @@
        ========================================================================== */
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
+      if (el.metaThemeColor) {
+        el.metaThemeColor.setAttribute("content", state.theme === "light" ? "#F8F6F1" : "#0E0F11");
+      }
       el.themeIcon.innerHTML = state.theme === "light"
         ? `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`
         : `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/>`;
+    }
+
+    function renderWeekBadge() {
+      const w = getCurrentWeekNumber();
+      if (el.weekNumberText) el.weekNumberText.textContent = String(w);
+      if (el.weekBadgeBtn) {
+        el.weekBadgeBtn.classList.toggle("editable", state.isAdmin);
+        el.weekBadgeBtn.title = state.isAdmin
+          ? "اضغط لتعديل رقم الأسبوع الحالي"
+          : "رقم الأسبوع الحالي";
+      }
+      if (el.adminWeekInput && document.activeElement !== el.adminWeekInput) {
+        el.adminWeekInput.value = String(w);
+      }
+      if (el.roomWarningBanner) {
+        el.roomWarningBanner.classList.toggle("hidden", !(IS_CLOUD && roomId.length < 12));
+      }
+    }
+
+    function renderQuickMembers() {
+      if (!el.quickMembersBar) return;
+      const currentKey = normalizeArabicKey(el.nameInput.value);
+      if (el.quickMembersBar.children.length === 0) {
+        el.quickMembersBar.innerHTML = QUICK_MEMBERS.map(name =>
+          `<button type="button" class="member-chip" data-name="${escapeHtml(name)}">${escapeHtml(name)}</button>`
+        ).join("");
+      }
+      el.quickMembersBar.querySelectorAll(".member-chip").forEach(btn => {
+        const isMatch = Boolean(currentKey) && currentKey === normalizeArabicKey(btn.dataset.name);
+        btn.classList.toggle("selected", isMatch);
+      });
     }
 
     function renderDayChips() {
@@ -2473,6 +3038,8 @@
     function render() {
       applyTheme();
       renderDayChips();
+      renderWeekBadge();
+      renderQuickMembers();
 
       // Header Admin button: "دخول الأدمن" when locked, small badge "وضع الأدمن" when unlocked
       el.adminToggleBtn.classList.toggle("active", state.isAdmin);
@@ -2500,714 +3067,4 @@
     function renderCurrentView() {
       const res = computeSettlement();
       el.stripCount.textContent = String(res.count);
-      el.stripTotal.textContent = formatHalalas(res.totalHalalas);
-      el.stripShare.textContent = formatHalalas(res.shareHalalas);
-      el.entriesTotalBadge.textContent = `${state.entries.length} دفعات`;
-
-      el.memberSuggestions.innerHTML = res.groups
-        .map(g => `<option value="${escapeHtml(g.name)}"></option>`)
-        .join("");
-
-      // Grouped Members List
-      el.memberList.innerHTML = "";
-      if (res.groups.length === 0) {
-        el.memberList.innerHTML = `<div class="empty-state">لا توجد مصاريف مضافة حاليًا — أضف أول دفعة من الأعلى</div>`;
-      } else {
-        res.groups.forEach(g => {
-          const isOpen = state.expandedMembers.has(g.key);
-          const card = document.createElement("div");
-          card.className = "member-card" + (isOpen ? " open" : "");
-
-          const summaryBtn = document.createElement("button");
-          summaryBtn.type = "button";
-          summaryBtn.className = "member-summary";
-          const daysMarkup = g.days.length > 0
-            ? `<div class="days-row">${g.days.map(d => `<span class="day-pill">${escapeHtml(d)}</span>`).join("")}</div>`
-            : "";
-
-          summaryBtn.innerHTML = `
-            <div class="member-info">
-              <div class="member-name-row">
-                <span class="member-name">${escapeHtml(g.name)}</span>
-                <span class="count-chip tabular">${g.entries.length}</span>
-              </div>
-              ${daysMarkup}
-            </div>
-            <div class="member-right">
-              <div class="member-total"><span class="tabular">${formatHalalas(g.totalHalalas)}</span> <span style="font-size:0.74rem;font-weight:400;color:var(--text-muted)">ر.س</span></div>
-              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </div>
-          `;
-          summaryBtn.addEventListener("click", () => {
-            if (state.expandedMembers.has(g.key)) state.expandedMembers.delete(g.key);
-            else state.expandedMembers.add(g.key);
-            renderCurrentView();
-          });
-
-          const details = document.createElement("div");
-          details.className = "member-details";
-          g.entries.forEach(entry => {
-            const row = document.createElement("div");
-            row.className = "entry-item";
-            const dayTag = entry.day ? `<span class="day-pill">${escapeHtml(entry.day)}</span>` : "";
-            row.innerHTML = `
-              <div class="entry-meta">
-                <strong class="tabular" style="color:var(--text);">${formatHalalas(entry.amountHalalas)}</strong>
-                <span>ر.س</span>
-                ${dayTag}
-              </div>
-            `;
-            if (state.isAdmin) {
-              const acts = document.createElement("div");
-              acts.className = "entry-actions";
-
-              const editBtn = document.createElement("button");
-              editBtn.type = "button";
-              editBtn.className = "mini-btn";
-              editBtn.title = "تعديل";
-              editBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
-              editBtn.addEventListener("click", () => openEditEntry(entry));
-
-              const delBtn = document.createElement("button");
-              delBtn.type = "button";
-              delBtn.className = "mini-btn danger";
-              delBtn.title = "حذف";
-              delBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>`;
-              delBtn.addEventListener("click", () => {
-                openConfirm("حذف المصروف", `هل تريد حذف دفعة ${entry.name} (${formatHalalas(entry.amountHalalas)} ر.س)؟`, "حذف", async () => {
-                  await deleteEntry(entry.id);
-                  showToast("تم حذف المصروف");
-                });
-              });
-
-              acts.appendChild(editBtn);
-              acts.appendChild(delBtn);
-              row.appendChild(acts);
-            }
-            details.appendChild(row);
-          });
-
-          card.appendChild(summaryBtn);
-          card.appendChild(details);
-          el.memberList.appendChild(card);
-        });
-      }
-
-      // Collector radio cards
-      el.collectAbuFahadBtn.classList.toggle("selected", state.collectorMode === "abuFahad");
-      el.collectHighestBtn.classList.toggle("selected", state.collectorMode === "highest");
-
-      // Show results OR Abu Fahad missing alert
-      if (state.showResults && res.count > 0) {
-        if (res.missingAbuFahad) {
-          el.abuFahadMissingAlert.classList.add("visible");
-          el.resultsSection.classList.add("hidden");
-        } else {
-          el.abuFahadMissingAlert.classList.remove("visible");
-          el.resultsSection.classList.remove("hidden");
-          renderResults(res);
-        }
-      } else {
-        el.abuFahadMissingAlert.classList.remove("visible");
-        el.resultsSection.classList.add("hidden");
-      }
-    }
-
-    function renderResults(res) {
-      const cName = res.collector.name;
-      el.resCollectorName.textContent = cName;
-      el.resShareAmount.textContent = formatHalalas(res.shareHalalas);
-      el.resTotal.textContent = formatHalalas(res.totalHalalas);
-      el.resCount.textContent = String(res.count);
-
-      el.modeExactBtn.classList.toggle("active", !res.isHalf);
-      el.modeHalfBtn.classList.toggle("active", res.isHalf);
-
-      // Tie bar
-      if (state.collectorMode === "highest" && res.tiedMembers.length > 1) {
-        el.tieBar.classList.remove("hidden");
-        el.tiePills.innerHTML = "";
-        res.tiedMembers.forEach(m => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "tie-pill" + (m.key === res.collector.key ? " active" : "");
-          btn.textContent = m.name;
-          btn.addEventListener("click", () => {
-            state.tiedCollectorId = m.key;
-            saveRoomSettings();
-            renderCurrentView();
-          });
-          el.tiePills.appendChild(btn);
-        });
-      } else {
-        el.tieBar.classList.add("hidden");
-      }
-
-      // Dynamic titles using actual collector name
-      el.incomingTitle.textContent = `يدفعون لـ ${cName}`;
-      el.outgoingTitle.textContent = `يحوّل لهم ${cName}`;
-
-      // Incoming list
-      el.incomingList.innerHTML = res.incoming.length === 0
-        ? `<div class="empty-state">لا يوجد أشخاص يدفعون لـ ${escapeHtml(cName)}</div>`
-        : res.incoming.map(item => `
-            <div class="transfer-item">
-              <div class="transfer-flow">
-                <span>${escapeHtml(item.name)}</span>
-                <span class="transfer-arrow">←</span>
-                <span>${escapeHtml(cName)}</span>
-              </div>
-              <div class="transfer-amount"><span class="tabular">${formatHalalas(item.amountHalalas)}</span> <span style="font-size:0.78rem;font-weight:500;">ر.س</span></div>
-            </div>
-          `).join("");
-
-      if (res.evenMembers.length > 0) {
-        el.evenNote.textContent = `خالصون (لا لهم ولا عليهم): ${res.evenMembers.join("، ")}`;
-        el.evenNote.classList.remove("hidden");
-      } else {
-        el.evenNote.classList.add("hidden");
-      }
-
-      // Outgoing list
-      el.outgoingList.innerHTML = res.outgoing.length === 0
-        ? `<div class="empty-state">لا يوجد أشخاص يحوّل لهم ${escapeHtml(cName)}</div>`
-        : res.outgoing.map(item => `
-            <div class="transfer-item">
-              <div class="transfer-flow">
-                <span>${escapeHtml(cName)}</span>
-                <span class="transfer-arrow">←</span>
-                <span>${escapeHtml(item.name)}</span>
-              </div>
-              <div class="transfer-amount"><span class="tabular">${formatHalalas(item.amountHalalas)}</span> <span style="font-size:0.78rem;font-weight:500;">ر.س</span></div>
-            </div>
-          `).join("");
-
-      // Transfer Summary (using collectorName everywhere)
-      el.cfTotal.textContent = formatHalalas(res.totalHalalas);
-      el.cfShare.textContent = formatHalalas(res.shareHalalas);
-      el.cfPaidLabel.textContent = `ما دفعه ${cName} مسبقًا`;
-      el.cfPaid.textContent = formatHalalas(res.collector.totalHalalas);
-      el.cfIncomingLabel.textContent = `إجمالي ما يدفعونه لـ ${cName}`;
-      el.cfIncoming.textContent = formatHalalas(res.totalIncoming);
-      el.cfOutgoingLabel.textContent = `إجمالي ما يحوّله لهم ${cName}`;
-      el.cfOutgoing.textContent = formatHalalas(res.totalOutgoing);
-
-      if (res.isHalf && res.roundingDiff !== 0) {
-        const sign = res.roundingDiff > 0 ? "+" : "-";
-        el.cfRoundingDiff.textContent = `${sign}${formatHalalas(Math.abs(res.roundingDiff))}`;
-        el.cfRoundingRow.classList.remove("hidden");
-      } else {
-        el.cfRoundingRow.classList.add("hidden");
-      }
-
-      el.cfRemainingLabel.textContent = `المتبقي عند ${cName}`;
-      el.cfNet.textContent = formatHalalas(res.collectorNet);
-
-      if (res.collectorNet > 0) {
-        el.cfExplanation.textContent = `يبقى عند ${cName} بعد التحويلات ${formatHalalas(res.collectorNet)} ر.س تعويضًا عن الزيادة اللي دفعها مسبقًا.`;
-      } else if (res.collectorNet < 0) {
-        el.cfExplanation.textContent = `يدفع ${cName} من جيبه ${formatHalalas(Math.abs(res.collectorNet))} ر.س لتغطية باقي قطّته.`;
-      } else {
-        el.cfExplanation.textContent = `حساب ${cName} متوازن تمامًا بعد التحويلات.`;
-      }
-    }
-
-    function renderArchiveView() {
-      if (state.selectedArchiveId) {
-        const arc = state.archives.find(a => a.id === state.selectedArchiveId);
-        if (!arc) {
-          state.selectedArchiveId = null;
-          renderArchiveView();
-          return;
-        }
-        el.archiveListContainer.classList.add("hidden");
-        el.archiveDetailContainer.classList.remove("hidden");
-
-        const cName = arc.collectorName;
-        const entriesHtml = (arc.entries || []).map(e => `
-          <div class="entry-item">
-            <div class="entry-meta">
-              <strong style="color:var(--text);">${escapeHtml(e.name)}</strong>
-              ${e.day ? `<span class="day-pill">${escapeHtml(e.day)}</span>` : ""}
-            </div>
-            <div class="tabular" style="font-weight:700;">${formatHalalas(e.amountHalalas)} <span style="font-size:0.75rem;color:var(--text-muted)">ر.س</span></div>
-          </div>
-        `).join("");
-
-        const inHtml = (arc.incoming || []).length === 0
-          ? `<div class="empty-state">لا يوجد</div>`
-          : arc.incoming.map(i => `
-              <div class="transfer-item">
-                <div class="transfer-flow"><span>${escapeHtml(i.name)}</span><span class="transfer-arrow">←</span><span>${escapeHtml(cName)}</span></div>
-                <div class="transfer-amount"><span class="tabular">${formatHalalas(i.amountHalalas)}</span> ر.س</div>
-              </div>
-            `).join("");
-
-        const outHtml = (arc.outgoing || []).length === 0
-          ? `<div class="empty-state">لا يوجد</div>`
-          : arc.outgoing.map(i => `
-              <div class="transfer-item">
-                <div class="transfer-flow"><span>${escapeHtml(cName)}</span><span class="transfer-arrow">←</span><span>${escapeHtml(i.name)}</span></div>
-                <div class="transfer-amount"><span class="tabular">${formatHalalas(i.amountHalalas)}</span> ر.س</div>
-              </div>
-            `).join("");
-
-        el.archiveDetailContainer.innerHTML = `
-          <button id="backArchiveBtn" class="back-btn" type="button">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            العودة للأرشيف
-          </button>
-          <div class="hero-card">
-            <div class="hero-badge">اللي يسوي القطة: <strong>${escapeHtml(cName)}</strong></div>
-            <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:6px;">${escapeHtml(arc.title)}</h2>
-            <div class="hero-meta">${formatDateAr(arc.createdAt)} • عدد الأشخاص ${arc.count} • الإجمالي ${formatHalalas(arc.totalHalalas)} ر.س</div>
-            <div class="hero-label">على كل شخص</div>
-            <div class="hero-amount"><span class="tabular">${formatHalalas(arc.shareHalalas)}</span><span class="hero-unit">ر.س</span></div>
-          </div>
-          <div class="card">
-            <div class="card-header"><h3 class="card-title">المصاريف المضافة</h3></div>
-            ${entriesHtml}
-          </div>
-          <div class="card">
-            <div class="card-header"><h3 class="card-title">يدفعون لـ ${escapeHtml(cName)}</h3></div>
-            <div class="transfer-list">${inHtml}</div>
-          </div>
-          <div class="card">
-            <div class="card-header"><h3 class="card-title">يحوّل لهم ${escapeHtml(cName)}</h3></div>
-            <div class="transfer-list">${outHtml}</div>
-          </div>
-          <div class="card">
-            <div class="card-header"><h3 class="card-title">ملخص التحويلات</h3></div>
-            <div class="cashflow-rows">
-              <div class="cf-row"><span>إجمالي ما يدفعونه لـ ${escapeHtml(cName)}</span><strong><span class="tabular">${formatHalalas(arc.totalIncoming)}</span> ر.س</strong></div>
-              <div class="cf-row"><span>إجمالي ما يحوّله لهم ${escapeHtml(cName)}</span><strong><span class="tabular">${formatHalalas(arc.totalOutgoing)}</span> ر.س</strong></div>
-              <div class="cf-divider"></div>
-              <div class="cf-row"><span>المتبقي عند ${escapeHtml(cName)}</span><strong><span class="tabular">${formatHalalas(arc.collectorNet)}</span> ر.س</strong></div>
-            </div>
-          </div>
-          <div class="action-bar">
-            <button id="copyArchiveBtn" class="btn-primary btn-lg" type="button">نسخ ملخص القطة</button>
-            ${state.isAdmin ? `<button id="deleteArchiveBtn" class="admin-action-btn danger" style="height:46px;border-radius:var(--radius-md);font-size:0.9rem;" type="button">حذف هذا السجل</button>` : ""}
-          </div>
-        `;
-
-        document.getElementById("backArchiveBtn").addEventListener("click", () => {
-          state.selectedArchiveId = null;
-          renderArchiveView();
-        });
-        document.getElementById("copyArchiveBtn").addEventListener("click", () => {
-          copyText(buildWhatsAppSummary(arc));
-        });
-        const delArcBtn = document.getElementById("deleteArchiveBtn");
-        if (delArcBtn) {
-          delArcBtn.addEventListener("click", () => {
-            openConfirm("حذف هذا السجل", "هل أنت متأكد من حذف هذا الأسبوع المؤرشف نهائيًا؟", "حذف", () => deleteArchive(arc.id));
-          });
-        }
-        return;
-      }
-
-      el.archiveDetailContainer.classList.add("hidden");
-      el.archiveListContainer.classList.remove("hidden");
-
-      if (state.archives.length === 0) {
-        el.archiveListContainer.innerHTML = `<div class="card"><div class="empty-state">لا توجد أسابيع مؤرشفة حاليًا</div></div>`;
-        return;
-      }
-
-      el.archiveListContainer.innerHTML = "";
-      state.archives.forEach(arc => {
-        const card = document.createElement("div");
-        card.className = "archive-card";
-        card.innerHTML = `
-          <div class="archive-top">
-            <div>
-              <div class="archive-title">${escapeHtml(arc.title)}</div>
-              <div class="archive-date">${formatDateAr(arc.createdAt)}</div>
-            </div>
-            <div class="archive-share"><span class="tabular">${formatHalalas(arc.shareHalalas)}</span> ر.س</div>
-          </div>
-          <div class="archive-stats">
-            <span>الإجمالي: <strong class="tabular">${formatHalalas(arc.totalHalalas)}</strong> ر.س</span>
-            <span>الأشخاص: <strong class="tabular">${arc.count}</strong></span>
-            <span>اللي سوى القطة: <strong>${escapeHtml(arc.collectorName)}</strong></span>
-          </div>
-          ${state.isAdmin ? `<div style="margin-top:12px;display:flex;justify-content:flex-end;"><button type="button" class="admin-action-btn danger card-del-arc-btn" style="height:34px;font-size:0.78rem;padding:0 12px;">حذف هذا السجل</button></div>` : ""}
-        `;
-        const delBtn = card.querySelector(".card-del-arc-btn");
-        if (delBtn) {
-          delBtn.addEventListener("click", e => {
-            e.stopPropagation();
-            openConfirm("حذف هذا السجل", `هل تريد حذف "${arc.title}" من الأرشيف نهائيًا؟`, "حذف", () => deleteArchive(arc.id));
-          });
-        }
-        card.addEventListener("click", () => {
-          state.selectedArchiveId = arc.id;
-          renderArchiveView();
-        });
-        el.archiveListContainer.appendChild(card);
-      });
-    }
-
-    /* ==========================================================================
-       أحداث التفاعل (Events)
-       ========================================================================== */
-    el.themeToggleBtn.addEventListener("click", () => {
-      state.theme = state.theme === "dark" ? "light" : "dark";
-      localStorage.setItem(THEME_KEY, state.theme);
-      applyTheme();
-    });
-
-    el.tabCurrentBtn.addEventListener("click", () => {
-      state.tab = "current";
-      render();
-    });
-
-    el.tabArchiveBtn.addEventListener("click", () => {
-      state.tab = "archive";
-      state.selectedArchiveId = null;
-      render();
-    });
-
-    // Optional day chips
-    el.dayChips.addEventListener("click", e => {
-      const btn = e.target.closest(".day-chip");
-      if (!btn) return;
-      const day = btn.dataset.day;
-      state.selectedDay = state.selectedDay === day ? "" : day;
-      renderDayChips();
-    });
-
-    el.clearDayBtn.addEventListener("click", () => {
-      state.selectedDay = "";
-      renderDayChips();
-    });
-
-    // Enter key behavior: Name -> Amount (if empty) OR submit (if filled)
-    el.nameInput.addEventListener("keydown", e => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        if (el.amountInput.value.trim() === "") {
-          el.amountInput.focus();
-        } else {
-          submitAddExpense();
-        }
-      }
-    });
-
-    // Enter key in Amount submits immediately
-    el.amountInput.addEventListener("keydown", e => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        submitAddExpense();
-      }
-    });
-
-    async function submitAddExpense() {
-      el.formError.classList.remove("visible");
-
-      const name = cleanDisplayName(el.nameInput.value);
-      const rawAmt = el.amountInput.value.trim();
-
-      if (!name) {
-        el.formErrorText.textContent = "تضيف وش؟ اكتب اسمك أول";
-        el.formError.classList.add("visible");
-        el.nameInput.focus();
-        return;
-      }
-
-      if (rawAmt === "") {
-        el.formErrorText.textContent = "اكتب المبلغ أولًا";
-        el.formError.classList.add("visible");
-        el.amountInput.focus();
-        return;
-      }
-
-      const halalas = parseAmountToHalalas(rawAmt);
-      if (Number.isNaN(halalas) || halalas < 0) {
-        el.formErrorText.textContent = "تأكد من إدخال مبلغ صحيح";
-        el.formError.classList.add("visible");
-        el.amountInput.focus();
-        return;
-      }
-
-      try {
-        await addEntry(name, halalas, state.selectedDay);
-        el.nameInput.value = "";
-        el.amountInput.value = "";
-        state.selectedDay = "";
-        renderDayChips();
-        el.nameInput.focus();
-        showToast(`تمت إضافة دفعة ${name}`);
-      } catch {
-        showToast("تعذّر الحفظ، تأكد من الاتصال");
-      }
-    }
-
-    el.addForm.addEventListener("submit", e => {
-      e.preventDefault();
-      submitAddExpense();
-    });
-
-    // Collector buttons
-    el.collectAbuFahadBtn.addEventListener("click", () => {
-      state.collectorMode = "abuFahad";
-      saveRoomSettings();
-      renderCurrentView();
-    });
-
-    el.collectHighestBtn.addEventListener("click", () => {
-      state.collectorMode = "highest";
-      saveRoomSettings();
-      renderCurrentView();
-    });
-
-    // Switch to highest from Abu Fahad missing alert
-    el.switchToHighestBtn.addEventListener("click", () => {
-      state.collectorMode = "highest";
-      saveRoomSettings();
-      state.showResults = true;
-      renderCurrentView();
-      el.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    // Calculate button
-    el.calculateBtn.addEventListener("click", () => {
-      el.calcError.classList.remove("visible");
-      const res = computeSettlement();
-      if (res.count === 0) {
-        el.calcErrorText.textContent = "أضف مصروف واحد على الأقل أولًا";
-        el.calcError.classList.add("visible");
-        return;
-      }
-      state.showResults = true;
-      renderCurrentView();
-      if (!res.missingAbuFahad) {
-        el.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    });
-
-    // Rounding toggle
-    el.modeExactBtn.addEventListener("click", () => {
-      state.roundingMode = "exact";
-      saveRoomSettings();
-      renderCurrentView();
-    });
-
-    el.modeHalfBtn.addEventListener("click", () => {
-      state.roundingMode = "half";
-      saveRoomSettings();
-      renderCurrentView();
-    });
-
-    // Copy summary
-    el.copySummaryBtn.addEventListener("click", () => {
-      const res = computeSettlement();
-      if (!res.collector) return;
-      copyText(buildWhatsAppSummary({
-        createdAt: Date.now(),
-        count: res.count,
-        totalHalalas: res.totalHalalas,
-        shareHalalas: res.shareHalalas,
-        collectorName: res.collector.name,
-        collectorPaidHalalas: res.collector.totalHalalas,
-        roundingMode: state.roundingMode,
-        incoming: res.incoming,
-        outgoing: res.outgoing,
-        totalIncoming: res.totalIncoming,
-        totalOutgoing: res.totalOutgoing,
-        collectorNet: res.collectorNet,
-        roundingDiff: res.roundingDiff
-      }));
-    });
-
-    // Admin header button: opens login modal when locked; scrolls to bottom Admin Options panel when unlocked
-    async function lockAdmin() {
-      if (IS_CLOUD && auth && fb) {
-        await fb.signOut(auth);
-      }
-      state.isAdmin = false;
-      showToast("تم الخروج من وضع الأدمن");
-      render();
-    }
-
-    el.adminToggleBtn.addEventListener("click", () => {
-      if (state.isAdmin) {
-        state.tab = "current";
-        render();
-        setTimeout(() => {
-          el.adminPanel.scrollIntoView({ behavior: "smooth", block: "center" });
-        }, 50);
-        return;
-      }
-
-      if (IS_CLOUD) {
-        el.adminLoginForm.classList.add("hidden");
-        el.firebaseAuthBox.classList.remove("hidden");
-        el.firebaseAuthError.classList.remove("visible");
-      } else {
-        el.firebaseAuthBox.classList.add("hidden");
-        el.adminLoginForm.classList.remove("hidden");
-        el.adminPasswordInput.value = "";
-        el.adminLoginError.classList.remove("visible");
-        el.adminModeHint.textContent = `الوضع المحلي: كلمة المرور الافتراضية للتجربة هي ${DEFAULT_LOCAL_ADMIN_PASS}.`;
-        setTimeout(() => el.adminPasswordInput.focus(), 100);
-      }
-      el.adminModal.classList.add("open");
-    });
-
-    el.adminLockOutBtn.addEventListener("click", lockAdmin);
-    el.adminCancelBtn.addEventListener("click", () => el.adminModal.classList.remove("open"));
-    el.fbCancelBtn.addEventListener("click", () => el.adminModal.classList.remove("open"));
-    el.adminModal.addEventListener("click", e => {
-      if (e.target === el.adminModal) el.adminModal.classList.remove("open");
-    });
-
-    el.fbGoogleLoginBtn.addEventListener("click", async () => {
-      el.firebaseAuthError.classList.remove("visible");
-      if (!auth || !fb) return;
-      try {
-        const provider = new fb.GoogleAuthProvider();
-        const cred = await fb.signInWithPopup(auth, provider);
-        if (ADMIN_UID && ADMIN_UID !== "REPLACE_WITH_YOUR_FIREBASE_ADMIN_UID" && cred.user.uid !== ADMIN_UID) {
-          await fb.signOut(auth);
-          el.firebaseAuthErrorText.textContent = "هذا الحساب غير مخوّل لدخول الأدمن";
-          el.firebaseAuthError.classList.add("visible");
-          return;
-        }
-        state.isAdmin = true;
-        el.adminModal.classList.remove("open");
-        showToast("تم تفعيل وضع الأدمن");
-        render();
-        setTimeout(() => el.adminPanel.scrollIntoView({ behavior: "smooth", block: "end" }), 120);
-      } catch {
-        el.firebaseAuthErrorText.textContent = "تعذّر تسجيل الدخول بـ Google";
-        el.firebaseAuthError.classList.add("visible");
-      }
-    });
-
-    el.adminLoginForm.addEventListener("submit", e => {
-      e.preventDefault();
-      el.adminLoginError.classList.remove("visible");
-      const pwd = el.adminPasswordInput.value;
-      const localPass = localStorage.getItem(LOCAL_PASS_KEY) || DEFAULT_LOCAL_ADMIN_PASS;
-      if (pwd === localPass) {
-        state.isAdmin = true;
-        el.adminModal.classList.remove("open");
-        showToast("تم تفعيل وضع الأدمن");
-        render();
-        setTimeout(() => el.adminPanel.scrollIntoView({ behavior: "smooth", block: "end" }), 120);
-      } else {
-        el.adminLoginErrorText.textContent = "كلمة المرور غير صحيحة";
-        el.adminLoginError.classList.add("visible");
-      }
-    });
-
-    // Bottom Admin Panel Actions
-    el.tbArchiveResetBtn.addEventListener("click", () => {
-      el.archiveTitleInput.value = "";
-      el.archiveModal.classList.add("open");
-      setTimeout(() => el.archiveTitleInput.focus(), 100);
-    });
-
-    el.archiveCancelBtn.addEventListener("click", () => el.archiveModal.classList.remove("open"));
-    el.archiveModal.addEventListener("click", e => {
-      if (e.target === el.archiveModal) el.archiveModal.classList.remove("open");
-    });
-    el.archiveConfirmBtn.addEventListener("click", async () => {
-      const title = el.archiveTitleInput.value;
-      el.archiveModal.classList.remove("open");
-      await archiveAndReset(title);
-    });
-
-    el.tbResetOnlyBtn.addEventListener("click", () => {
-      openConfirm(
-        "تصفير القطة",
-        "سيتم حذف جميع مصاريف الأسبوع الحالي نهائيًا دون حفظها في الأرشيف. هل أنت متأكد؟",
-        "تصفير القطة",
-        () => resetWithoutArchive()
-      );
-    });
-
-    // Export JSON Backup
-    el.tbExportBtn.addEventListener("click", () => {
-      const backup = {
-        app: "qattat-al-ezba",
-        exportedAt: new Date().toISOString(),
-        entries: state.entries,
-        archives: state.archives,
-        collectorMode: state.collectorMode,
-        roundingMode: state.roundingMode
-      };
-      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `qattat-ezba-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("تم تصدير النسخة الاحتياطية");
-    });
-
-    // Import JSON Backup
-    el.tbImportBtn.addEventListener("click", () => el.importFileInput.click());
-    el.importFileInput.addEventListener("change", async e => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        const text = await file.text();
-        const data = JSON.parse(text);
-        if (!Array.isArray(data.entries) && !Array.isArray(data.archives)) {
-          showToast("ملف النسخة الاحتياطية غير صالح");
-          return;
-        }
-        if (Array.isArray(data.entries)) state.entries = data.entries;
-        if (Array.isArray(data.archives)) state.archives = data.archives;
-        if (data.collectorMode) state.collectorMode = data.collectorMode;
-        if (data.roundingMode) state.roundingMode = data.roundingMode;
-        saveLocal();
-        render();
-        showToast("تم استيراد النسخة الاحتياطية");
-      } catch {
-        showToast("تعذّر قراءة ملف JSON");
-      } finally {
-        e.target.value = "";
-      }
-    });
-
-    // Edit Entry Modal (Admin)
-    function openEditEntry(entry) {
-      state.editingEntryId = entry.id;
-      el.editNameInput.value = entry.name;
-      el.editAmountInput.value = formatHalalas(entry.amountHalalas).replace(/,/g, "");
-      el.editDayInput.value = entry.day || "";
-      el.editEntryModal.classList.add("open");
-    }
-
-    el.editCancelBtn.addEventListener("click", () => el.editEntryModal.classList.remove("open"));
-    el.editEntryModal.addEventListener("click", e => {
-      if (e.target === el.editEntryModal) el.editEntryModal.classList.remove("open");
-    });
-
-    el.editEntryForm.addEventListener("submit", async e => {
-      e.preventDefault();
-      const id = state.editingEntryId;
-      const name = cleanDisplayName(el.editNameInput.value);
-      const halalas = parseAmountToHalalas(el.editAmountInput.value);
-      const day = el.editDayInput.value;
-      if (!name || Number.isNaN(halalas) || halalas < 0) {
-        showToast("تأكد من الاسم والمبلغ");
-        return;
-      }
-      await updateEntry(id, { name, amountHalalas: halalas, day });
-      el.editEntryModal.classList.remove("open");
-      showToast("تم تعديل المصروف");
-    });
-
-    // Start app
-    initFirebase();
-  </script>
-</body>
-</html>
+      el.stripTotal.textContent = 
