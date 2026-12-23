@@ -1,0 +1,3213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>قطّة العزبة — قل الكلافة</title>
+  <!-- Google Font: IBM Plex Sans Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       Design Tokens & Themes
+       Dark (Default): Obsidian Charcoal & Champagne Gold
+       Light: Alabaster Ivory & Forest Emerald
+       ========================================================================== */
+    :root {
+      --font-sans: 'IBM Plex Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0E0F11;
+      --bg-glow: radial-gradient(circle at 50% 0%, rgba(212, 175, 99, 0.08), transparent 55%);
+      --surface: #16181C;
+      --surface-elevated: #1F2227;
+      --surface-hover: #262A31;
+      --border: #262930;
+      --border-accent: rgba(212, 175, 99, 0.34);
+      --accent: #D4AF63;
+      --accent-hover: #E6C987;
+      --accent-soft: rgba(212, 175, 99, 0.13);
+      --accent-contrast: #0E0F11;
+      --amber-bg: rgba(212, 175, 99, 0.12);
+      --amber-border: rgba(212, 175, 99, 0.44);
+      --emerald: #3E9B76;
+      --emerald-soft: rgba(62, 155, 118, 0.16);
+      --rose: #E07A5F;
+      --rose-soft: rgba(224, 122, 95, 0.15);
+      --text: #F5F3EE;
+      --text-muted: #9BA0AA;
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.34);
+      --shadow-cta: 0 8px 24px rgba(212, 175, 99, 0.22);
+    }
+
+    [data-theme="light"] {
+      --bg: #F8F6F1;
+      --bg-glow: radial-gradient(circle at 50% 0%, rgba(20, 83, 60, 0.06), transparent 55%);
+      --surface: #FFFFFF;
+      --surface-elevated: #FAF8F3;
+      --surface-hover: #F2EFE7;
+      --border: #E4E0D6;
+      --border-accent: rgba(20, 83, 60, 0.28);
+      --accent: #14533C;
+      --accent-hover: #1C6B4E;
+      --accent-soft: rgba(20, 83, 60, 0.10);
+      --accent-contrast: #FFFFFF;
+      --amber-bg: rgba(180, 132, 46, 0.10);
+      --amber-border: rgba(180, 132, 46, 0.38);
+      --emerald: #14533C;
+      --emerald-soft: rgba(20, 83, 60, 0.10);
+      --rose: #B84A39;
+      --rose-soft: rgba(184, 74, 57, 0.10);
+      --text: #1A1D1B;
+      --text-muted: #5F6662;
+      --shadow-card: 0 10px 28px rgba(20, 83, 60, 0.06);
+      --shadow-cta: 0 8px 22px rgba(20, 83, 60, 0.18);
+    }
+
+    /* ==========================================================================
+       Base & Reset
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image: var(--bg-glow);
+      background-repeat: no-repeat;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition), color var(--transition);
+      padding-bottom: 56px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       Header (Minimal & Clean)
+       ========================================================================== */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.28rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text p {
+      font-size: 0.84rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .sync-pill.online .sync-dot {
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px var(--emerald-soft);
+    }
+
+    .sync-pill.syncing .sync-dot {
+      background: var(--accent);
+    }
+
+    .sync-pill.offline .sync-dot {
+      background: var(--rose);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--border-accent);
+      color: var(--accent);
+      background: var(--surface-elevated);
+    }
+
+    .admin-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .admin-btn:hover {
+      border-color: var(--border-accent);
+      color: var(--accent);
+      background: var(--surface-elevated);
+    }
+
+    .admin-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       Top Tabs
+       ========================================================================== */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 5px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      height: 42px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: var(--shadow-cta);
+    }
+
+    .tab-badge {
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: var(--radius-full);
+      background: var(--surface-elevated);
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active .tab-badge {
+      background: rgba(0, 0, 0, 0.18);
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       Summary Strip (Top Metrics)
+       ========================================================================== */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .metric-card.highlight {
+      border-color: var(--border-accent);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 100%);
+    }
+
+    .metric-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      white-space: nowrap;
+    }
+
+    .metric-value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .metric-card.highlight .metric-value {
+      color: var(--accent);
+    }
+
+    .metric-unit {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-right: 3px;
+    }
+
+    /* ==========================================================================
+       Cards & Forms
+       ========================================================================== */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .add-form-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 480px) {
+      .add-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-size: 0.94rem;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.72;
+    }
+
+    .input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    /* Optional Day Chips */
+    .day-selector-wrap {
+      margin-bottom: 14px;
+    }
+
+    .day-selector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .day-selector-head span strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .clear-day-btn {
+      font-size: 0.74rem;
+      color: var(--accent);
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+    }
+
+    .clear-day-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .day-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .day-chip {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .day-chip:hover {
+      border-color: var(--border-accent);
+      color: var(--text);
+    }
+
+    .day-chip.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      height: 46px;
+      padding: 0 22px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-cta);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary.btn-lg {
+      width: 100%;
+      height: 50px;
+      border-radius: var(--radius-md);
+      font-size: 0.98rem;
+    }
+
+    .btn-secondary {
+      height: 46px;
+      padding: 0 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-accent);
+      background: var(--surface-hover);
+    }
+
+    .inline-error {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--rose-soft);
+      color: var(--rose);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inline-error.visible {
+      display: flex;
+    }
+
+    /* Prominent Amber Notice (Abu Fahad missing) */
+    .amber-alert {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: fadeUp 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .amber-alert.visible {
+      display: flex;
+    }
+
+    .amber-alert-text {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .amber-alert-text svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .btn-pill-sm {
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      background: var(--accent);
+      color: var(--accent-contrast);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       Grouped Member List & Details
+       ========================================================================== */
+    .member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .member-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+
+    .member-card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .member-summary {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      text-align: right;
+    }
+
+    .member-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .member-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .member-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .count-chip {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    .days-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .day-pill {
+      font-size: 0.68rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 8px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+    }
+
+    .member-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .member-total {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      transition: transform var(--transition);
+    }
+
+    .member-card.open .chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .member-details {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 10px 14px;
+    }
+
+    .member-card.open .member-details {
+      display: block;
+    }
+
+    .entry-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 4px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.86rem;
+    }
+
+    .entry-item:last-child {
+      border-bottom: none;
+    }
+
+    .entry-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .entry-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mini-btn.danger:hover {
+      border-color: var(--rose);
+      color: var(--rose);
+      background: var(--rose-soft);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 12px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* ==========================================================================
+       Collector Selection
+       ========================================================================== */
+    .collector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 440px) {
+      .collector-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .radio-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      text-align: right;
+    }
+
+    .radio-card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .radio-card.selected {
+      border-color: var(--accent);
+      background: linear-gradient(145deg, var(--accent-soft) 0%, var(--surface-elevated) 100%);
+    }
+
+    .radio-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .radio-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .radio-card.selected .radio-dot {
+      border-color: var(--accent);
+    }
+
+    .radio-card.selected .radio-dot::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ==========================================================================
+       Results Section
+       ========================================================================== */
+    .results-container {
+      margin-top: 18px;
+      animation: fadeUp 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-card {
+      background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 62%);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      background: var(--surface);
+      border: 1px solid var(--border-accent);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .hero-badge strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .hero-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .hero-amount {
+      font-size: 2.3rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .hero-unit {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-right: 4px;
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .tie-bar {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px dashed var(--border-accent);
+      text-align: center;
+    }
+
+    .tie-bar-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .tie-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tie-pill {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .tie-pill.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    .transfer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .transfer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .transfer-flow {
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .transfer-arrow {
+      color: var(--accent);
+    }
+
+    .transfer-amount {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .even-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .cashflow-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .cf-row strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .cf-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
+    }
+
+    .cf-note {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .action-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 8px;
+      margin-bottom: 18px;
+    }
+
+    /* ==========================================================================
+       Bottom Admin Options Panel (STRICTLY at bottom after copy button)
+       ========================================================================== */
+    .admin-panel {
+      margin-top: 22px;
+      background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 65%);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      animation: fadeUp 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .admin-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .admin-panel-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-panel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .admin-panel-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .admin-action-btn {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-align: center;
+    }
+
+    .admin-action-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-elevated);
+    }
+
+    .admin-action-btn.primary-soft {
+      background: var(--accent-soft);
+      border-color: var(--border-accent);
+      color: var(--accent);
+    }
+
+    .admin-action-btn.primary-soft:hover {
+      background: var(--accent);
+      color: var(--accent-contrast);
+    }
+
+    .admin-action-btn.danger {
+      color: var(--rose);
+      border-color: rgba(224, 122, 95, 0.35);
+      background: var(--rose-soft);
+    }
+
+    .admin-action-btn.danger:hover {
+      background: var(--rose);
+      color: #FFFFFF;
+    }
+
+    .admin-action-btn.full {
+      grid-column: 1 / -1;
+    }
+
+    /* ==========================================================================
+       Archive Tab
+       ========================================================================== */
+    .archive-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: border-color var(--transition), transform var(--transition);
+    }
+
+    .archive-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .archive-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .archive-title {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .archive-date {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .archive-share {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+
+    .archive-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      padding: 4px 2px;
+    }
+
+    .back-btn:hover {
+      color: var(--accent);
+    }
+
+    /* ==========================================================================
+       Modals & Toast
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 410px;
+      background: var(--surface);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      transform: scale(0.96);
+      transition: transform 200ms ease;
+    }
+
+    .modal-backdrop.open .modal-box {
+      transform: scale(1);
+    }
+
+    .modal-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .modal-hint {
+      margin-top: 10px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-danger {
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--rose);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--surface-elevated);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 20px;
+      border-radius: var(--radius-full);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 140;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast svg {
+      color: var(--accent);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- ==================== Minimal Header ==================== -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L4 8v8l8 5 8-5V8l-8-5z" />
+            <path d="M12 12l8-4" />
+            <path d="M12 12v9" />
+            <path d="M12 12L4 8" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>قطّة العزبة</h1>
+          <p>قل الكلافة</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="syncPill" class="sync-pill" title="حالة الحفظ">
+          <span class="sync-dot"></span>
+          <span id="syncText">محليًا</span>
+        </div>
+
+        <button id="themeToggleBtn" class="icon-btn" title="تبديل المظهر" aria-label="تبديل المظهر">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41" />
+          </svg>
+        </button>
+
+        <button id="adminToggleBtn" class="admin-btn" type="button">
+          <svg id="adminLockIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span id="adminBtnText">دخول الأدمن</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== Top Tabs ==================== -->
+    <nav class="tabs" aria-label="التنقل الرئيسي">
+      <button id="tabCurrentBtn" class="tab-btn active" type="button">القطة</button>
+      <button id="tabArchiveBtn" class="tab-btn" type="button">
+        <span>الأرشيف</span>
+        <span id="archiveCountBadge" class="tab-badge tabular">0</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: القطة ==================== -->
+    <main id="currentView">
+      <!-- (A) Live Summary Strip -->
+      <section class="summary-strip" aria-label="ملخص سريع">
+        <div class="metric-card">
+          <div class="metric-label">عدد الأشخاص</div>
+          <div class="metric-value"><span id="stripCount" class="tabular">0</span></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">الإجمالي</div>
+          <div class="metric-value"><span id="stripTotal" class="tabular">0</span><span class="metric-unit">ر.س</span></div>
+        </div>
+        <div class="metric-card highlight">
+          <div class="metric-label">على كل شخص</div>
+          <div class="metric-value"><span id="stripShare" class="tabular">0</span><span class="metric-unit">ر.س</span></div>
+        </div>
+      </section>
+
+      <!-- (B) Add Expense Card -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            إضافة مصروف
+          </h2>
+        </div>
+
+        <form id="addForm" novalidate>
+          <div class="add-form-grid">
+            <div class="field">
+              <label for="nameInput">الاسم</label>
+              <input id="nameInput" class="input" type="text" placeholder="مثال: فيصل إكرام" list="memberSuggestions" autocomplete="off" enterkeyhint="next" />
+              <datalist id="memberSuggestions"></datalist>
+            </div>
+            <div class="field">
+              <label for="amountInput">المبلغ (ر.س)</label>
+              <input id="amountInput" class="input" type="text" inputmode="decimal" placeholder="0" autocomplete="off" enterkeyhint="done" />
+            </div>
+          </div>
+
+          <!-- Optional Day Chips -->
+          <div class="day-selector-wrap">
+            <div class="day-selector-head">
+              <span><strong>اليوم / التصنيف</strong> (اختياري)</span>
+              <button id="clearDayBtn" class="clear-day-btn hidden" type="button">بدون تحديد</button>
+            </div>
+            <div id="dayChips" class="day-chips" role="group" aria-label="اختيار اليوم (اختياري)">
+              <button type="button" class="day-chip" data-day="الجمعة">الجمعة</button>
+              <button type="button" class="day-chip" data-day="السبت">السبت</button>
+              <button type="button" class="day-chip" data-day="الأحد">الأحد</button>
+              <button type="button" class="day-chip" data-day="الإثنين">الإثنين</button>
+              <button type="button" class="day-chip" data-day="الثلاثاء">الثلاثاء</button>
+              <button type="button" class="day-chip" data-day="الأربعاء">الأربعاء</button>
+              <button type="button" class="day-chip" data-day="الخميس">الخميس</button>
+              <button type="button" class="day-chip" data-day="مؤنة">مؤنة</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary btn-lg">إضافة</button>
+        </form>
+
+        <div id="formError" class="inline-error" role="alert">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v4M12 16h.01" />
+          </svg>
+          <span id="formErrorText"></span>
+        </div>
+      </section>
+
+      <!-- (C) Expenses List (Grouped by person) -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            المصاريف المضافة
+          </h2>
+          <span id="entriesTotalBadge" style="font-size:0.75rem;color:var(--text-muted);">0 دفعات</span>
+        </div>
+        <div id="memberList" class="member-list"></div>
+      </section>
+
+      <!-- (D) Collector Selection & Calculate Card -->
+      <section class="card">
+        <div class="card-header" style="margin-bottom: 12px;">
+          <h2 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+            </svg>
+            مين يسوي القطة؟
+          </h2>
+        </div>
+
+        <div class="collector-grid">
+          <button id="collectAbuFahadBtn" class="radio-card selected" type="button">
+            <span class="radio-title">أبو فهد</span>
+            <span class="radio-dot"></span>
+          </button>
+
+          <button id="collectHighestBtn" class="radio-card" type="button">
+            <span class="radio-title">أكثر واحد دفع</span>
+            <span class="radio-dot"></span>
+          </button>
+        </div>
+
+        <button id="calculateBtn" class="btn-primary btn-lg" type="button">احسب القطة</button>
+
+        <div id="calcError" class="inline-error" role="alert">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v4M12 16h.01" />
+          </svg>
+          <span id="calcErrorText"></span>
+        </div>
+
+        <div id="abuFahadMissingAlert" class="amber-alert" role="alert">
+          <div class="amber-alert-text">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span>أبو فهد مب في العزبة هذه الدورة</span>
+          </div>
+          <button id="switchToHighestBtn" class="btn-pill-sm" type="button">اختيار أكثر واحد دفع</button>
+        </div>
+      </section>
+
+      <!-- (E) Results & Copy Section -->
+      <section id="resultsSection" class="results-container hidden">
+        <div class="hero-card">
+          <div class="hero-badge">
+            اللي يسوي القطة: <strong id="resCollectorName">—</strong>
+          </div>
+          <div class="hero-label">على كل شخص</div>
+          <div class="hero-amount">
+            <span id="resShareAmount" class="tabular">0</span>
+            <span class="hero-unit">ر.س</span>
+          </div>
+          <div class="hero-meta">
+            الإجمالي <strong id="resTotal" class="tabular">0</strong> ر.س &nbsp;•&nbsp;
+            عدد الأشخاص <strong id="resCount" class="tabular">0</strong>
+          </div>
+
+          <div class="segmented" role="group" aria-label="طريقة التقريب">
+            <button id="modeExactBtn" class="seg-btn active" type="button">بالهللات</button>
+            <button id="modeHalfBtn" class="seg-btn" type="button">تقريب لأقرب نصف ريال</button>
+          </div>
+
+          <div id="tieBar" class="tie-bar hidden">
+            <div class="tie-bar-label">تساوى أكثر من شخص في أعلى مبلغ، اختر من يسوي القطة:</div>
+            <div id="tiePills" class="tie-pills"></div>
+          </div>
+        </div>
+
+        <!-- Incoming Transfers -->
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M19 12l-7 7-7-7" />
+              </svg>
+              <span id="incomingTitle">يدفعون لـ —</span>
+            </h3>
+          </div>
+          <div id="incomingList" class="transfer-list"></div>
+          <div id="evenNote" class="even-note hidden"></div>
+        </section>
+
+        <!-- Outgoing Transfers -->
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19V5M5 12l7-7 7 7" />
+              </svg>
+              <span id="outgoingTitle">يحوّل لهم —</span>
+            </h3>
+          </div>
+          <div id="outgoingList" class="transfer-list"></div>
+        </section>
+
+        <!-- Transfer Summary -->
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">ملخص التحويلات</h3>
+          </div>
+          <div class="cashflow-rows">
+            <div class="cf-row">
+              <span>إجمالي مصاريف العزبة</span>
+              <strong><span id="cfTotal" class="tabular">0</span> ر.س</strong>
+            </div>
+            <div class="cf-row">
+              <span>على كل شخص</span>
+              <strong><span id="cfShare" class="tabular">0</span> ر.س</strong>
+            </div>
+            <div class="cf-row">
+              <span id="cfPaidLabel">ما دفعه — مسبقًا</span>
+              <strong><span id="cfPaid" class="tabular">0</span> ر.س</strong>
+            </div>
+            <div class="cf-row">
+              <span id="cfIncomingLabel">إجمالي ما يدفعونه لـ —</span>
+              <strong><span id="cfIncoming" class="tabular">0</span> ر.س</strong>
+            </div>
+            <div class="cf-row">
+              <span id="cfOutgoingLabel">إجمالي ما يحوّله لهم —</span>
+              <strong><span id="cfOutgoing" class="tabular">0</span> ر.س</strong>
+            </div>
+            <div id="cfRoundingRow" class="cf-row hidden">
+              <span>فرق التقريب</span>
+              <strong><span id="cfRoundingDiff" class="tabular">0</span> ر.س</strong>
+            </div>
+            <div class="cf-divider"></div>
+            <div class="cf-row">
+              <span id="cfRemainingLabel">المتبقي عند —</span>
+              <strong><span id="cfNet" class="tabular">0</span> ر.س</strong>
+            </div>
+          </div>
+          <div id="cfExplanation" class="cf-note"></div>
+        </section>
+
+        <!-- Primary Copy Button -->
+        <div class="action-bar">
+          <button id="copySummaryBtn" class="btn-primary btn-lg" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            نسخ ملخص القطة
+          </button>
+        </div>
+      </section>
+
+      <!-- (F) ADMIN OPTIONS PANEL — STRICTLY AT THE VERY BOTTOM BELOW COPY BUTTON -->
+      <section id="adminPanel" class="admin-panel hidden" aria-label="خيارات الأدمن">
+        <div class="admin-panel-head">
+          <div class="admin-panel-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            خيارات الأدمن
+          </div>
+        </div>
+
+        <div class="admin-panel-grid">
+          <button id="tbArchiveResetBtn" class="admin-action-btn primary-soft" type="button">
+            أرشفة وتصفير الأسبوع
+          </button>
+          <button id="tbResetOnlyBtn" class="admin-action-btn danger" type="button">
+            تصفير القطة
+          </button>
+          <button id="tbExportBtn" class="admin-action-btn" type="button">
+            تصدير نسخة احتياطية (JSON)
+          </button>
+          <button id="tbImportBtn" class="admin-action-btn" type="button">
+            استيراد نسخة احتياطية (JSON)
+          </button>
+          <button id="adminLockOutBtn" class="admin-action-btn full" type="button">
+            خروج من وضع الأدمن
+          </button>
+        </div>
+        <input id="importFileInput" type="file" accept="application/json,.json" class="hidden" />
+      </section>
+    </main>
+
+    <!-- ==================== TAB 2: الأرشيف ==================== -->
+    <main id="archiveView" class="hidden">
+      <div id="archiveListContainer"></div>
+      <div id="archiveDetailContainer" class="hidden"></div>
+    </main>
+  </div>
+
+  <!-- ==================== Admin Login Modal ==================== -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-box">
+      <h3 id="adminModalTitle" class="modal-title">دخول الأدمن</h3>
+
+      <!-- Local Password Form -->
+      <form id="adminLoginForm" novalidate>
+        <div class="field">
+          <label for="adminPasswordInput">كلمة مرور الأدمن</label>
+          <input id="adminPasswordInput" class="input" type="password" placeholder="أدخل كلمة المرور" autocomplete="current-password" />
+        </div>
+        <div id="adminModeHint" class="modal-hint"></div>
+        <div id="adminLoginError" class="inline-error" role="alert">
+          <span id="adminLoginErrorText"></span>
+        </div>
+        <div class="modal-actions">
+          <button id="adminCancelBtn" class="btn-secondary" style="height:44px;border-radius:var(--radius-sm);" type="button">إلغاء</button>
+          <button type="submit" class="btn-primary" style="height:44px;">دخول</button>
+        </div>
+      </form>
+
+      <!-- Firebase Google Auth Box (shown only when FIREBASE_CONFIG is populated) -->
+      <div id="firebaseAuthBox" class="hidden">
+        <p class="modal-desc">سجّل دخولك بحساب Google المعتمد لتفعيل وضع الأدمن وإدارة القطة والأرشيف.</p>
+        <div id="firebaseAuthError" class="inline-error" role="alert" style="margin-bottom:12px;">
+          <span id="firebaseAuthErrorText"></span>
+        </div>
+        <div class="modal-actions" style="margin-top:0;">
+          <button id="fbCancelBtn" class="btn-secondary" style="height:44px;border-radius:var(--radius-sm);" type="button">إلغاء</button>
+          <button id="fbGoogleLoginBtn" class="btn-primary" style="height:44px;" type="button">دخول بـ Google</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Edit Entry Modal (Admin) ==================== -->
+  <div id="editEntryModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 class="modal-title">تعديل المصروف</h3>
+      <form id="editEntryForm" novalidate>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="editNameInput">الاسم</label>
+          <input id="editNameInput" class="input" type="text" />
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="editAmountInput">المبلغ (ر.س)</label>
+          <input id="editAmountInput" class="input" type="text" inputmode="decimal" />
+        </div>
+        <div class="field">
+          <label for="editDayInput">اليوم / التصنيف (اختياري)</label>
+          <select id="editDayInput" class="input">
+            <option value="">بدون تحديد</option>
+            <option value="الجمعة">الجمعة</option>
+            <option value="السبت">السبت</option>
+            <option value="الأحد">الأحد</option>
+            <option value="الإثنين">الإثنين</option>
+            <option value="الثلاثاء">الثلاثاء</option>
+            <option value="الأربعاء">الأربعاء</option>
+            <option value="الخميس">الخميس</option>
+            <option value="مؤنة">مؤنة</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button id="editCancelBtn" class="btn-secondary" style="height:44px;border-radius:var(--radius-sm);" type="button">إلغاء</button>
+          <button type="submit" class="btn-primary" style="height:44px;">حفظ التعديل</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== Archive Prompt Modal (Admin) ==================== -->
+  <div id="archiveModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 class="modal-title">أرشفة وتصفير الأسبوع</h3>
+      <p class="modal-desc">تُحفظ نسخة كاملة من مصاريف الأسبوع الحالي والنتائج في الأرشيف، ثم تُصفّر القائمة لبداية دورة جديدة.</p>
+      <div class="field">
+        <label for="archiveTitleInput">عنوان الأسبوع (اختياريًا)</label>
+        <input id="archiveTitleInput" class="input" type="text" placeholder="مثال: الأسبوع الأول - جمعة 25 ديسمبر" />
+      </div>
+      <div class="modal-actions">
+        <button id="archiveCancelBtn" class="btn-secondary" style="height:44px;border-radius:var(--radius-sm);" type="button">إلغاء</button>
+        <button id="archiveConfirmBtn" class="btn-primary" style="height:44px;">أرشفة وتصفير</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Generic Confirmation Modal ==================== -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="confirmTitle" class="modal-title">تأكيد</h3>
+      <p id="confirmDesc" class="modal-desc"></p>
+      <div class="modal-actions">
+        <button id="confirmCancelBtn" class="btn-secondary" style="height:44px;border-radius:var(--radius-sm);" type="button">إلغاء</button>
+        <button id="confirmOkBtn" class="btn-danger" type="button">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== Toast ==================== -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6L9 17l-5-5" />
+    </svg>
+    <span id="toastText">تم</span>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       إعدادات Firebase Firestore (اختيارية)
+       - عند ترك FIREBASE_CONFIG فارغًا يعمل التطبيق محليًا تلقائيًا عبر localStorage
+       - لتفعيل المزامنة السحابية: الصق إعدادات مشروعك من Firebase Console هنا
+       - ثم ضع معرّف حسابك (UID) في ADMIN_UID لتقييد وضع الأدمن بحساب Google الخاص بك
+       ========================================================================== */
+    const FIREBASE_VERSION = "10.12.2";
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+    const ADMIN_UID = "REPLACE_WITH_YOUR_FIREBASE_ADMIN_UID";
+
+    // كلمة مرور الأدمن الافتراضية في الوضع المحلي (يمكن تعديلها هنا)
+    const DEFAULT_LOCAL_ADMIN_PASS = "1234";
+
+    const IS_CLOUD = Boolean(
+      FIREBASE_CONFIG.apiKey &&
+      FIREBASE_CONFIG.projectId
+    );
+
+    const roomId = new URLSearchParams(window.location.search).get("room") || "ezba-default-room-001";
+    const LOCAL_KEY = `qattat_ezba_v4_${roomId}`;
+    const THEME_KEY = "qattat_ezba_theme_v4";
+    const LOCAL_PASS_KEY = "qattat_ezba_admin_pass_v4";
+
+    /* ==========================================================================
+       الحالة العامة (State)
+       ========================================================================== */
+    const state = {
+      theme: localStorage.getItem(THEME_KEY) || "dark",
+      tab: "current", // "current" | "archive"
+      entries: [], // { id, name, amountHalalas, day, createdAt }
+      archives: [], // immutable snapshots
+      selectedDay: "", // اختياري — فارغ افتراضيًا
+      collectorMode: "abuFahad", // "abuFahad" | "highest"
+      tiedCollectorId: null,
+      roundingMode: "exact", // "exact" | "half"
+      showResults: false,
+      isAdmin: false,
+      expandedMembers: new Set(),
+      selectedArchiveId: null,
+      editingEntryId: null,
+      syncStatus: IS_CLOUD ? "syncing" : "local"
+    };
+
+    let fb = null;
+    let db = null;
+    let auth = null;
+
+    /* ==========================================================================
+       أدوات مساعدة (الأرقام، المطابقة العربية المرنة، التنسيق)
+       ========================================================================== */
+    function uid() {
+      return "e_" + Math.random().toString(36).slice(2, 9) + Date.now().toString(36);
+    }
+
+    function normalizeDigits(str) {
+      const arabic = "٠١٢٣٤٥٦٧٨٩";
+      return String(str || "")
+        .replace(/[٠-٩]/g, d => String(arabic.indexOf(d)))
+        .replace(/[٫،,]/g, ".");
+    }
+
+    function parseAmountToHalalas(raw) {
+      const cleaned = normalizeDigits(raw).trim().replace(/[^\d.-]/g, "");
+      if (cleaned === "" || cleaned === "-" || cleaned === ".") return NaN;
+      const num = Number(cleaned);
+      if (!Number.isFinite(num) || num < 0) return NaN;
+      return Math.round(num * 100);
+    }
+
+    function formatHalalas(halalas) {
+      const r = Math.round(halalas);
+      const neg = r < 0;
+      const abs = Math.abs(r);
+      const riyals = Math.floor(abs / 100);
+      const rem = abs % 100;
+      const numStr = rem === 0
+        ? riyals.toLocaleString("en-US")
+        : `${riyals.toLocaleString("en-US")}.${String(rem).padStart(2, "0")}`;
+      return neg ? `-${numStr}` : numStr;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDateAr(ts) {
+      try {
+        return new Date(ts).toLocaleDateString("ar-SA", {
+          weekday: "long",
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        });
+      } catch {
+        return new Date(ts).toISOString().slice(0, 10);
+      }
+    }
+
+    function cleanDisplayName(name) {
+      return String(name || "").trim().replace(/\s+/g, " ");
+    }
+
+    function normalizeArabicKey(name) {
+      return cleanDisplayName(name)
+        .replace(/[\u064B-\u065F\u0670]/g, "")
+        .replace(/[أإآٱ]/g, "ا")
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+    }
+
+    function isAbuFahadKey(name) {
+      const compact = normalizeArabicKey(name).replace(/\s+/g, "");
+      return compact === "ابوفهد";
+    }
+
+    /* ==========================================================================
+       تجميع المصاريف والحساب بالهللات الصحيحة
+       ========================================================================== */
+    function getGroupedMembers() {
+      const map = new Map();
+      for (const entry of state.entries) {
+        const displayName = cleanDisplayName(entry.name);
+        const key = normalizeArabicKey(displayName);
+        if (!map.has(key)) {
+          map.set(key, { key, name: displayName, totalHalalas: 0, entries: [], days: [] });
+        }
+        const g = map.get(key);
+        g.totalHalalas += Number(entry.amountHalalas) || 0;
+        g.entries.push(entry);
+        if (entry.day && !g.days.includes(entry.day)) {
+          g.days.push(entry.day);
+        }
+      }
+      return Array.from(map.values()).sort((a, b) => b.totalHalalas - a.totalHalalas);
+    }
+
+    function computeSettlement() {
+      const groups = getGroupedMembers();
+      const count = groups.length;
+      const totalHalalas = groups.reduce((s, g) => s + g.totalHalalas, 0);
+      const exactShare = count > 0 ? Math.round(totalHalalas / count) : 0;
+      const isHalf = state.roundingMode === "half";
+      const shareHalalas = isHalf ? Math.round(exactShare / 50) * 50 : exactShare;
+
+      let collector = null;
+      let missingAbuFahad = false;
+      let tiedMembers = [];
+
+      if (count > 0) {
+        if (state.collectorMode === "abuFahad") {
+          collector = groups.find(g => isAbuFahadKey(g.name)) || null;
+          if (!collector) {
+            missingAbuFahad = true;
+          }
+        } else {
+          const maxPaid = Math.max(...groups.map(g => g.totalHalalas));
+          tiedMembers = groups.filter(g => g.totalHalalas === maxPaid);
+          collector = tiedMembers.find(g => g.key === state.tiedCollectorId) || tiedMembers[0];
+        }
+      }
+
+      const incoming = [];
+      const outgoing = [];
+      const evenMembers = [];
+
+      if (collector) {
+        for (const g of groups) {
+          if (g.key === collector.key) continue;
+          const rawDiff = exactShare - g.totalHalalas;
+          const diff = isHalf ? Math.round(rawDiff / 50) * 50 : rawDiff;
+          if (diff > 0) {
+            incoming.push({ name: g.name, amountHalalas: diff });
+          } else if (diff < 0) {
+            outgoing.push({ name: g.name, amountHalalas: Math.abs(diff) });
+          } else {
+            evenMembers.push(g.name);
+          }
+        }
+      }
+
+      const totalIncoming = incoming.reduce((s, x) => s + x.amountHalalas, 0);
+      const totalOutgoing = outgoing.reduce((s, x) => s + x.amountHalalas, 0);
+      const collectorNet = totalIncoming - totalOutgoing;
+      const expectedNet = collector ? (exactShare - collector.totalHalalas) : 0;
+      const roundingDiff = isHalf ? (collectorNet - expectedNet) : 0;
+
+      return {
+        groups,
+        count,
+        totalHalalas,
+        exactShare,
+        shareHalalas,
+        isHalf,
+        collector,
+        missingAbuFahad,
+        tiedMembers,
+        incoming,
+        outgoing,
+        evenMembers,
+        totalIncoming,
+        totalOutgoing,
+        collectorNet,
+        roundingDiff
+      };
+    }
+
+    function buildWhatsAppSummary(snapshot) {
+      const cName = snapshot.collectorName;
+      const modeText = snapshot.roundingMode === "half" ? "تقريب لأقرب نصف ريال" : "بالهللات";
+      const lines = [
+        `قطّة العزبة — قل الكلافة`,
+        `التاريخ: ${formatDateAr(snapshot.createdAt || Date.now())}`,
+        `عدد الأشخاص: ${snapshot.count}`,
+        `الإجمالي: ${formatHalalas(snapshot.totalHalalas)} ر.س`,
+        `على كل شخص: ${formatHalalas(snapshot.shareHalalas)} ر.س`,
+        `اللي يسوي القطة: ${cName}`,
+        `طريقة الحساب: ${modeText}`,
+        ``
+      ];
+
+      lines.push(`يدفعون لـ ${cName}:`);
+      if (!snapshot.incoming || snapshot.incoming.length === 0) {
+        lines.push(`- لا يوجد`);
+      } else {
+        snapshot.incoming.forEach(item => {
+          lines.push(`- ${item.name}: ${formatHalalas(item.amountHalalas)} ر.س`);
+        });
+      }
+
+      lines.push(``);
+      lines.push(`يحوّل لهم ${cName}:`);
+      if (!snapshot.outgoing || snapshot.outgoing.length === 0) {
+        lines.push(`- لا يوجد`);
+      } else {
+        snapshot.outgoing.forEach(item => {
+          lines.push(`- ${item.name}: ${formatHalalas(item.amountHalalas)} ر.س`);
+        });
+      }
+
+      lines.push(``);
+      lines.push(`ملخص التحويلات:`);
+      lines.push(`- إجمالي مصاريف العزبة: ${formatHalalas(snapshot.totalHalalas)} ر.س`);
+      lines.push(`- على كل شخص: ${formatHalalas(snapshot.shareHalalas)} ر.س`);
+      lines.push(`- ما دفعه ${cName} مسبقًا: ${formatHalalas(snapshot.collectorPaidHalalas || 0)} ر.س`);
+      lines.push(`- إجمالي ما يدفعونه لـ ${cName}: ${formatHalalas(snapshot.totalIncoming)} ر.س`);
+      lines.push(`- إجمالي ما يحوّله لهم ${cName}: ${formatHalalas(snapshot.totalOutgoing)} ر.س`);
+
+      if (snapshot.roundingMode === "half" && snapshot.roundingDiff) {
+        const sign = snapshot.roundingDiff > 0 ? "+" : "-";
+        lines.push(`- فرق التقريب: ${sign}${formatHalalas(Math.abs(snapshot.roundingDiff))} ر.س`);
+      }
+
+      if (snapshot.collectorNet > 0) {
+        lines.push(`- الصافي بعد التحويلات: يبقى عند ${cName} ${formatHalalas(snapshot.collectorNet)} ر.س (تعويض عن الزيادة اللي دفعها مسبقًا)`);
+      } else if (snapshot.collectorNet < 0) {
+        lines.push(`- الصافي بعد التحويلات: يدفع ${cName} من جيبه ${formatHalalas(Math.abs(snapshot.collectorNet))} ر.س`);
+      } else {
+        lines.push(`- الصافي بعد التحويلات: حساب ${cName} متوازن تمامًا`);
+      }
+
+      return lines.join("\n");
+    }
+
+    /* ==========================================================================
+       التخزين المحلي + جاهزية Firebase Firestore (Dynamic Import)
+       ========================================================================== */
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (Array.isArray(data.entries)) state.entries = data.entries;
+        if (Array.isArray(data.archives)) state.archives = data.archives;
+        if (data.collectorMode) state.collectorMode = data.collectorMode;
+        if (data.tiedCollectorId) state.tiedCollectorId = data.tiedCollectorId;
+        if (data.roundingMode) state.roundingMode = data.roundingMode;
+      } catch (e) {
+        console.warn("تعذّر قراءة البيانات المحلية:", e);
+      }
+    }
+
+    function saveLocal() {
+      if (IS_CLOUD) return;
+      try {
+        localStorage.setItem(LOCAL_KEY, JSON.stringify({
+          entries: state.entries,
+          archives: state.archives,
+          collectorMode: state.collectorMode,
+          tiedCollectorId: state.tiedCollectorId,
+          roundingMode: state.roundingMode
+        }));
+      } catch (e) {
+        console.warn("تعذّر الحفظ المحلي:", e);
+      }
+    }
+
+    async function initFirebase() {
+      if (!IS_CLOUD) {
+        loadLocal();
+        setSyncStatus("local", "محليًا");
+        render();
+        return;
+      }
+
+      setSyncStatus("syncing", "جاري المزامنة...");
+      try {
+        const [appMod, fsMod, authMod] = await Promise.all([
+          import(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-app.js`),
+          import(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-firestore.js`),
+          import(`https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/firebase-auth.js`)
+        ]);
+
+        fb = { ...appMod, ...fsMod, ...authMod };
+        const app = fb.initializeApp(FIREBASE_CONFIG);
+        db = fb.getFirestore(app);
+        auth = fb.getAuth(app);
+
+        fb.onAuthStateChanged(auth, user => {
+          if (user && ADMIN_UID && ADMIN_UID !== "REPLACE_WITH_YOUR_FIREBASE_ADMIN_UID") {
+            state.isAdmin = user.uid === ADMIN_UID;
+          } else {
+            state.isAdmin = Boolean(user);
+          }
+          render();
+        });
+
+        const roomRef = fb.doc(db, "rooms", roomId);
+        fb.onSnapshot(roomRef, snap => {
+          if (snap.exists()) {
+            const d = snap.data();
+            if (d.collectorMode) state.collectorMode = d.collectorMode;
+            if (d.tiedCollectorId !== undefined) state.tiedCollectorId = d.tiedCollectorId;
+            if (d.roundingMode) state.roundingMode = d.roundingMode;
+            render();
+          }
+        }, () => setSyncStatus("offline", "غير متصل"));
+
+        const entriesRef = fb.collection(db, "rooms", roomId, "entries");
+        fb.onSnapshot(fb.query(entriesRef, fb.orderBy("createdAt", "asc")), snap => {
+          state.entries = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          setSyncStatus("online", "سحابيًا");
+          render();
+        }, () => setSyncStatus("offline", "غير متصل"));
+
+        const archivesRef = fb.collection(db, "rooms", roomId, "archives");
+        fb.onSnapshot(fb.query(archivesRef, fb.orderBy("createdAt", "desc")), snap => {
+          state.archives = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          render();
+        }, () => setSyncStatus("offline", "غير متصل"));
+      } catch (err) {
+        console.error("فشل الاتصال بـ Firebase، التشغيل محليًا:", err);
+        loadLocal();
+        setSyncStatus("local", "محليًا");
+        render();
+      }
+    }
+
+    async function addEntry(name, amountHalalas, day) {
+      const payload = {
+        name: cleanDisplayName(name),
+        amountHalalas,
+        day: day || "",
+        createdAt: Date.now()
+      };
+      if (IS_CLOUD && db && fb) {
+        await fb.addDoc(fb.collection(db, "rooms", roomId, "entries"), payload);
+      } else {
+        state.entries.push({ id: uid(), ...payload });
+        saveLocal();
+        render();
+      }
+    }
+
+    async function updateEntry(id, updates) {
+      if (IS_CLOUD && db && fb) {
+        await fb.updateDoc(fb.doc(db, "rooms", roomId, "entries", id), updates);
+      } else {
+        const item = state.entries.find(e => e.id === id);
+        if (item) Object.assign(item, updates);
+        saveLocal();
+        render();
+      }
+    }
+
+    async function deleteEntry(id) {
+      if (IS_CLOUD && db && fb) {
+        await fb.deleteDoc(fb.doc(db, "rooms", roomId, "entries", id));
+      } else {
+        state.entries = state.entries.filter(e => e.id !== id);
+        saveLocal();
+        render();
+      }
+    }
+
+    async function saveRoomSettings() {
+      if (IS_CLOUD && db && fb && state.isAdmin) {
+        try {
+          await fb.setDoc(fb.doc(db, "rooms", roomId), {
+            collectorMode: state.collectorMode,
+            tiedCollectorId: state.tiedCollectorId || null,
+            roundingMode: state.roundingMode,
+            updatedAt: Date.now()
+          }, { merge: true });
+        } catch (e) {
+          console.warn("لم تُحفظ الإعدادات سحابيًا:", e);
+        }
+      } else {
+        saveLocal();
+      }
+    }
+
+    async function archiveAndReset(title) {
+      const res = computeSettlement();
+      if (res.count === 0) {
+        showToast("لا توجد مصاريف لأرشفتها حاليًا");
+        return;
+      }
+      if (res.missingAbuFahad) {
+        showToast("أبو فهد مب في العزبة هذه الدورة");
+        return;
+      }
+      const weekId = "w_" + Date.now();
+      const snapshot = {
+        id: weekId,
+        title: cleanDisplayName(title) || `أسبوع ${formatDateAr(Date.now())}`,
+        createdAt: Date.now(),
+        collectorName: res.collector.name,
+        collectorPaidHalalas: res.collector.totalHalalas,
+        roundingMode: state.roundingMode,
+        totalHalalas: res.totalHalalas,
+        shareHalalas: res.shareHalalas,
+        count: res.count,
+        entries: [...state.entries],
+        incoming: res.incoming,
+        outgoing: res.outgoing,
+        totalIncoming: res.totalIncoming,
+        totalOutgoing: res.totalOutgoing,
+        collectorNet: res.collectorNet,
+        roundingDiff: res.roundingDiff
+      };
+
+      if (IS_CLOUD && db && fb) {
+        const batch = fb.writeBatch(db);
+        batch.set(fb.doc(db, "rooms", roomId, "archives", weekId), snapshot);
+        for (const e of state.entries) {
+          batch.delete(fb.doc(db, "rooms", roomId, "entries", e.id));
+        }
+        await batch.commit();
+      } else {
+        state.archives.unshift(snapshot);
+        state.entries = [];
+        saveLocal();
+      }
+      state.showResults = false;
+      state.expandedMembers.clear();
+      render();
+      showToast("تمت الأرشفة وتصفير الأسبوع");
+    }
+
+    async function resetWithoutArchive() {
+      if (IS_CLOUD && db && fb) {
+        const batch = fb.writeBatch(db);
+        for (const e of state.entries) {
+          batch.delete(fb.doc(db, "rooms", roomId, "entries", e.id));
+        }
+        await batch.commit();
+      } else {
+        state.entries = [];
+        saveLocal();
+      }
+      state.showResults = false;
+      state.expandedMembers.clear();
+      render();
+      showToast("تم تصفير القطة");
+    }
+
+    async function deleteArchive(weekId) {
+      if (IS_CLOUD && db && fb) {
+        await fb.deleteDoc(fb.doc(db, "rooms", roomId, "archives", weekId));
+      } else {
+        state.archives = state.archives.filter(a => a.id !== weekId);
+        saveLocal();
+      }
+      state.selectedArchiveId = null;
+      render();
+      showToast("تم حذف السجل من الأرشيف");
+    }
+
+    /* ==========================================================================
+       عناصر الواجهة (DOM)
+       ========================================================================== */
+    const el = {
+      syncPill: document.getElementById("syncPill"),
+      syncText: document.getElementById("syncText"),
+      themeToggleBtn: document.getElementById("themeToggleBtn"),
+      themeIcon: document.getElementById("themeIcon"),
+      adminToggleBtn: document.getElementById("adminToggleBtn"),
+      adminLockIcon: document.getElementById("adminLockIcon"),
+      adminBtnText: document.getElementById("adminBtnText"),
+
+      tabCurrentBtn: document.getElementById("tabCurrentBtn"),
+      tabArchiveBtn: document.getElementById("tabArchiveBtn"),
+      archiveCountBadge: document.getElementById("archiveCountBadge"),
+
+      adminPanel: document.getElementById("adminPanel"),
+      adminLockOutBtn: document.getElementById("adminLockOutBtn"),
+      tbArchiveResetBtn: document.getElementById("tbArchiveResetBtn"),
+      tbResetOnlyBtn: document.getElementById("tbResetOnlyBtn"),
+      tbExportBtn: document.getElementById("tbExportBtn"),
+      tbImportBtn: document.getElementById("tbImportBtn"),
+      importFileInput: document.getElementById("importFileInput"),
+
+      currentView: document.getElementById("currentView"),
+      archiveView: document.getElementById("archiveView"),
+
+      stripCount: document.getElementById("stripCount"),
+      stripTotal: document.getElementById("stripTotal"),
+      stripShare: document.getElementById("stripShare"),
+
+      addForm: document.getElementById("addForm"),
+      nameInput: document.getElementById("nameInput"),
+      amountInput: document.getElementById("amountInput"),
+      memberSuggestions: document.getElementById("memberSuggestions"),
+      dayChips: document.getElementById("dayChips"),
+      clearDayBtn: document.getElementById("clearDayBtn"),
+      formError: document.getElementById("formError"),
+      formErrorText: document.getElementById("formErrorText"),
+
+      entriesTotalBadge: document.getElementById("entriesTotalBadge"),
+      memberList: document.getElementById("memberList"),
+
+      collectAbuFahadBtn: document.getElementById("collectAbuFahadBtn"),
+      collectHighestBtn: document.getElementById("collectHighestBtn"),
+      calculateBtn: document.getElementById("calculateBtn"),
+      calcError: document.getElementById("calcError"),
+      calcErrorText: document.getElementById("calcErrorText"),
+      abuFahadMissingAlert: document.getElementById("abuFahadMissingAlert"),
+      switchToHighestBtn: document.getElementById("switchToHighestBtn"),
+
+      resultsSection: document.getElementById("resultsSection"),
+      resCollectorName: document.getElementById("resCollectorName"),
+      resShareAmount: document.getElementById("resShareAmount"),
+      resTotal: document.getElementById("resTotal"),
+      resCount: document.getElementById("resCount"),
+      modeExactBtn: document.getElementById("modeExactBtn"),
+      modeHalfBtn: document.getElementById("modeHalfBtn"),
+      tieBar: document.getElementById("tieBar"),
+      tiePills: document.getElementById("tiePills"),
+      incomingTitle: document.getElementById("incomingTitle"),
+      incomingList: document.getElementById("incomingList"),
+      evenNote: document.getElementById("evenNote"),
+      outgoingTitle: document.getElementById("outgoingTitle"),
+      outgoingList: document.getElementById("outgoingList"),
+      cfTotal: document.getElementById("cfTotal"),
+      cfShare: document.getElementById("cfShare"),
+      cfPaidLabel: document.getElementById("cfPaidLabel"),
+      cfPaid: document.getElementById("cfPaid"),
+      cfIncomingLabel: document.getElementById("cfIncomingLabel"),
+      cfIncoming: document.getElementById("cfIncoming"),
+      cfOutgoingLabel: document.getElementById("cfOutgoingLabel"),
+      cfOutgoing: document.getElementById("cfOutgoing"),
+      cfRoundingRow: document.getElementById("cfRoundingRow"),
+      cfRoundingDiff: document.getElementById("cfRoundingDiff"),
+      cfRemainingLabel: document.getElementById("cfRemainingLabel"),
+      cfNet: document.getElementById("cfNet"),
+      cfExplanation: document.getElementById("cfExplanation"),
+      copySummaryBtn: document.getElementById("copySummaryBtn"),
+
+      archiveListContainer: document.getElementById("archiveListContainer"),
+      archiveDetailContainer: document.getElementById("archiveDetailContainer"),
+
+      adminModal: document.getElementById("adminModal"),
+      adminLoginForm: document.getElementById("adminLoginForm"),
+      adminPasswordInput: document.getElementById("adminPasswordInput"),
+      adminModeHint: document.getElementById("adminModeHint"),
+      adminLoginError: document.getElementById("adminLoginError"),
+      adminLoginErrorText: document.getElementById("adminLoginErrorText"),
+      adminCancelBtn: document.getElementById("adminCancelBtn"),
+
+      firebaseAuthBox: document.getElementById("firebaseAuthBox"),
+      firebaseAuthError: document.getElementById("firebaseAuthError"),
+      firebaseAuthErrorText: document.getElementById("firebaseAuthErrorText"),
+      fbCancelBtn: document.getElementById("fbCancelBtn"),
+      fbGoogleLoginBtn: document.getElementById("fbGoogleLoginBtn"),
+
+      editEntryModal: document.getElementById("editEntryModal"),
+      editEntryForm: document.getElementById("editEntryForm"),
+      editNameInput: document.getElementById("editNameInput"),
+      editAmountInput: document.getElementById("editAmountInput"),
+      editDayInput: document.getElementById("editDayInput"),
+      editCancelBtn: document.getElementById("editCancelBtn"),
+
+      archiveModal: document.getElementById("archiveModal"),
+      archiveTitleInput: document.getElementById("archiveTitleInput"),
+      archiveCancelBtn: document.getElementById("archiveCancelBtn"),
+      archiveConfirmBtn: document.getElementById("archiveConfirmBtn"),
+
+      confirmModal: document.getElementById("confirmModal"),
+      confirmTitle: document.getElementById("confirmTitle"),
+      confirmDesc: document.getElementById("confirmDesc"),
+      confirmCancelBtn: document.getElementById("confirmCancelBtn"),
+      confirmOkBtn: document.getElementById("confirmOkBtn"),
+
+      toast: document.getElementById("toast"),
+      toastText: document.getElementById("toastText")
+    };
+
+    /* ==========================================================================
+       الإشعارات، النسخ، ونوافذ التأكيد
+       ========================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      el.toastText.textContent = msg;
+      el.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2600);
+    }
+
+    function setSyncStatus(type, label) {
+      el.syncPill.className = "sync-pill " + type;
+      el.syncText.textContent = label;
+    }
+
+    function copyText(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("تم نسخ ملخص القطة");
+      } catch {
+        showToast("تعذّر النسخ، حاول مرة أخرى");
+      }
+    }
+
+    let pendingConfirm = null;
+    function openConfirm(title, desc, btnLabel, onOk) {
+      el.confirmTitle.textContent = title;
+      el.confirmDesc.textContent = desc;
+      el.confirmOkBtn.textContent = btnLabel;
+      pendingConfirm = onOk;
+      el.confirmModal.classList.add("open");
+    }
+
+    function closeConfirm() {
+      el.confirmModal.classList.remove("open");
+      pendingConfirm = null;
+    }
+
+    el.confirmCancelBtn.addEventListener("click", closeConfirm);
+    el.confirmModal.addEventListener("click", e => {
+      if (e.target === el.confirmModal) closeConfirm();
+    });
+    el.confirmOkBtn.addEventListener("click", () => {
+      if (typeof pendingConfirm === "function") pendingConfirm();
+      closeConfirm();
+    });
+
+    /* ==========================================================================
+       الرسم (Render)
+       ========================================================================== */
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      el.themeIcon.innerHTML = state.theme === "light"
+        ? `<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`
+        : `<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/>`;
+    }
+
+    function renderDayChips() {
+      el.clearDayBtn.classList.toggle("hidden", !state.selectedDay);
+      el.dayChips.querySelectorAll(".day-chip").forEach(btn => {
+        btn.classList.toggle("selected", btn.dataset.day === state.selectedDay);
+      });
+    }
+
+    function render() {
+      applyTheme();
+      renderDayChips();
+
+      // Header Admin button: "دخول الأدمن" when locked, small badge "وضع الأدمن" when unlocked
+      el.adminToggleBtn.classList.toggle("active", state.isAdmin);
+      el.adminBtnText.textContent = state.isAdmin ? "وضع الأدمن" : "دخول الأدمن";
+      el.adminLockIcon.innerHTML = state.isAdmin
+        ? `<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>`
+        : `<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`;
+
+      // Bottom Admin Options Panel (ONLY inside current tab, below copy button)
+      el.adminPanel.classList.toggle("hidden", !state.isAdmin);
+      el.archiveCountBadge.textContent = String(state.archives.length);
+
+      el.tabCurrentBtn.classList.toggle("active", state.tab === "current");
+      el.tabArchiveBtn.classList.toggle("active", state.tab === "archive");
+      el.currentView.classList.toggle("hidden", state.tab !== "current");
+      el.archiveView.classList.toggle("hidden", state.tab !== "archive");
+
+      if (state.tab === "current") {
+        renderCurrentView();
+      } else {
+        renderArchiveView();
+      }
+    }
+
+    function renderCurrentView() {
+      const res = computeSettlement();
+      el.stripCount.textContent = String(res.count);
+      el.stripTotal.textContent = formatHalalas(res.totalHalalas);
+      el.stripShare.textContent = formatHalalas(res.shareHalalas);
+      el.entriesTotalBadge.textContent = `${state.entries.length} دفعات`;
+
+      el.memberSuggestions.innerHTML = res.groups
+        .map(g => `<option value="${escapeHtml(g.name)}"></option>`)
+        .join("");
+
+      // Grouped Members List
+      el.memberList.innerHTML = "";
+      if (res.groups.length === 0) {
+        el.memberList.innerHTML = `<div class="empty-state">لا توجد مصاريف مضافة حاليًا — أضف أول دفعة من الأعلى</div>`;
+      } else {
+        res.groups.forEach(g => {
+          const isOpen = state.expandedMembers.has(g.key);
+          const card = document.createElement("div");
+          card.className = "member-card" + (isOpen ? " open" : "");
+
+          const summaryBtn = document.createElement("button");
+          summaryBtn.type = "button";
+          summaryBtn.className = "member-summary";
+          const daysMarkup = g.days.length > 0
+            ? `<div class="days-row">${g.days.map(d => `<span class="day-pill">${escapeHtml(d)}</span>`).join("")}</div>`
+            : "";
+
+          summaryBtn.innerHTML = `
+            <div class="member-info">
+              <div class="member-name-row">
+                <span class="member-name">${escapeHtml(g.name)}</span>
+                <span class="count-chip tabular">${g.entries.length}</span>
+              </div>
+              ${daysMarkup}
+            </div>
+            <div class="member-right">
+              <div class="member-total"><span class="tabular">${formatHalalas(g.totalHalalas)}</span> <span style="font-size:0.74rem;font-weight:400;color:var(--text-muted)">ر.س</span></div>
+              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          `;
+          summaryBtn.addEventListener("click", () => {
+            if (state.expandedMembers.has(g.key)) state.expandedMembers.delete(g.key);
+            else state.expandedMembers.add(g.key);
+            renderCurrentView();
+          });
+
+          const details = document.createElement("div");
+          details.className = "member-details";
+          g.entries.forEach(entry => {
+            const row = document.createElement("div");
+            row.className = "entry-item";
+            const dayTag = entry.day ? `<span class="day-pill">${escapeHtml(entry.day)}</span>` : "";
+            row.innerHTML = `
+              <div class="entry-meta">
+                <strong class="tabular" style="color:var(--text);">${formatHalalas(entry.amountHalalas)}</strong>
+                <span>ر.س</span>
+                ${dayTag}
+              </div>
+            `;
+            if (state.isAdmin) {
+              const acts = document.createElement("div");
+              acts.className = "entry-actions";
+
+              const editBtn = document.createElement("button");
+              editBtn.type = "button";
+              editBtn.className = "mini-btn";
+              editBtn.title = "تعديل";
+              editBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
+              editBtn.addEventListener("click", () => openEditEntry(entry));
+
+              const delBtn = document.createElement("button");
+              delBtn.type = "button";
+              delBtn.className = "mini-btn danger";
+              delBtn.title = "حذف";
+              delBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>`;
+              delBtn.addEventListener("click", () => {
+                openConfirm("حذف المصروف", `هل تريد حذف دفعة ${entry.name} (${formatHalalas(entry.amountHalalas)} ر.س)؟`, "حذف", async () => {
+                  await deleteEntry(entry.id);
+                  showToast("تم حذف المصروف");
+                });
+              });
+
+              acts.appendChild(editBtn);
+              acts.appendChild(delBtn);
+              row.appendChild(acts);
+            }
+            details.appendChild(row);
+          });
+
+          card.appendChild(summaryBtn);
+          card.appendChild(details);
+          el.memberList.appendChild(card);
+        });
+      }
+
+      // Collector radio cards
+      el.collectAbuFahadBtn.classList.toggle("selected", state.collectorMode === "abuFahad");
+      el.collectHighestBtn.classList.toggle("selected", state.collectorMode === "highest");
+
+      // Show results OR Abu Fahad missing alert
+      if (state.showResults && res.count > 0) {
+        if (res.missingAbuFahad) {
+          el.abuFahadMissingAlert.classList.add("visible");
+          el.resultsSection.classList.add("hidden");
+        } else {
+          el.abuFahadMissingAlert.classList.remove("visible");
+          el.resultsSection.classList.remove("hidden");
+          renderResults(res);
+        }
+      } else {
+        el.abuFahadMissingAlert.classList.remove("visible");
+        el.resultsSection.classList.add("hidden");
+      }
+    }
+
+    function renderResults(res) {
+      const cName = res.collector.name;
+      el.resCollectorName.textContent = cName;
+      el.resShareAmount.textContent = formatHalalas(res.shareHalalas);
+      el.resTotal.textContent = formatHalalas(res.totalHalalas);
+      el.resCount.textContent = String(res.count);
+
+      el.modeExactBtn.classList.toggle("active", !res.isHalf);
+      el.modeHalfBtn.classList.toggle("active", res.isHalf);
+
+      // Tie bar
+      if (state.collectorMode === "highest" && res.tiedMembers.length > 1) {
+        el.tieBar.classList.remove("hidden");
+        el.tiePills.innerHTML = "";
+        res.tiedMembers.forEach(m => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tie-pill" + (m.key === res.collector.key ? " active" : "");
+          btn.textContent = m.name;
+          btn.addEventListener("click", () => {
+            state.tiedCollectorId = m.key;
+            saveRoomSettings();
+            renderCurrentView();
+          });
+          el.tiePills.appendChild(btn);
+        });
+      } else {
+        el.tieBar.classList.add("hidden");
+      }
+
+      // Dynamic titles using actual collector name
+      el.incomingTitle.textContent = `يدفعون لـ ${cName}`;
+      el.outgoingTitle.textContent = `يحوّل لهم ${cName}`;
+
+      // Incoming list
+      el.incomingList.innerHTML = res.incoming.length === 0
+        ? `<div class="empty-state">لا يوجد أشخاص يدفعون لـ ${escapeHtml(cName)}</div>`
+        : res.incoming.map(item => `
+            <div class="transfer-item">
+              <div class="transfer-flow">
+                <span>${escapeHtml(item.name)}</span>
+                <span class="transfer-arrow">←</span>
+                <span>${escapeHtml(cName)}</span>
+              </div>
+              <div class="transfer-amount"><span class="tabular">${formatHalalas(item.amountHalalas)}</span> <span style="font-size:0.78rem;font-weight:500;">ر.س</span></div>
+            </div>
+          `).join("");
+
+      if (res.evenMembers.length > 0) {
+        el.evenNote.textContent = `خالصون (لا لهم ولا عليهم): ${res.evenMembers.join("، ")}`;
+        el.evenNote.classList.remove("hidden");
+      } else {
+        el.evenNote.classList.add("hidden");
+      }
+
+      // Outgoing list
+      el.outgoingList.innerHTML = res.outgoing.length === 0
+        ? `<div class="empty-state">لا يوجد أشخاص يحوّل لهم ${escapeHtml(cName)}</div>`
+        : res.outgoing.map(item => `
+            <div class="transfer-item">
+              <div class="transfer-flow">
+                <span>${escapeHtml(cName)}</span>
+                <span class="transfer-arrow">←</span>
+                <span>${escapeHtml(item.name)}</span>
+              </div>
+              <div class="transfer-amount"><span class="tabular">${formatHalalas(item.amountHalalas)}</span> <span style="font-size:0.78rem;font-weight:500;">ر.س</span></div>
+            </div>
+          `).join("");
+
+      // Transfer Summary (using collectorName everywhere)
+      el.cfTotal.textContent = formatHalalas(res.totalHalalas);
+      el.cfShare.textContent = formatHalalas(res.shareHalalas);
+      el.cfPaidLabel.textContent = `ما دفعه ${cName} مسبقًا`;
+      el.cfPaid.textContent = formatHalalas(res.collector.totalHalalas);
+      el.cfIncomingLabel.textContent = `إجمالي ما يدفعونه لـ ${cName}`;
+      el.cfIncoming.textContent = formatHalalas(res.totalIncoming);
+      el.cfOutgoingLabel.textContent = `إجمالي ما يحوّله لهم ${cName}`;
+      el.cfOutgoing.textContent = formatHalalas(res.totalOutgoing);
+
+      if (res.isHalf && res.roundingDiff !== 0) {
+        const sign = res.roundingDiff > 0 ? "+" : "-";
+        el.cfRoundingDiff.textContent = `${sign}${formatHalalas(Math.abs(res.roundingDiff))}`;
+        el.cfRoundingRow.classList.remove("hidden");
+      } else {
+        el.cfRoundingRow.classList.add("hidden");
+      }
+
+      el.cfRemainingLabel.textContent = `المتبقي عند ${cName}`;
+      el.cfNet.textContent = formatHalalas(res.collectorNet);
+
+      if (res.collectorNet > 0) {
+        el.cfExplanation.textContent = `يبقى عند ${cName} بعد التحويلات ${formatHalalas(res.collectorNet)} ر.س تعويضًا عن الزيادة اللي دفعها مسبقًا.`;
+      } else if (res.collectorNet < 0) {
+        el.cfExplanation.textContent = `يدفع ${cName} من جيبه ${formatHalalas(Math.abs(res.collectorNet))} ر.س لتغطية باقي قطّته.`;
+      } else {
+        el.cfExplanation.textContent = `حساب ${cName} متوازن تمامًا بعد التحويلات.`;
+      }
+    }
+
+    function renderArchiveView() {
+      if (state.selectedArchiveId) {
+        const arc = state.archives.find(a => a.id === state.selectedArchiveId);
+        if (!arc) {
+          state.selectedArchiveId = null;
+          renderArchiveView();
+          return;
+        }
+        el.archiveListContainer.classList.add("hidden");
+        el.archiveDetailContainer.classList.remove("hidden");
+
+        const cName = arc.collectorName;
+        const entriesHtml = (arc.entries || []).map(e => `
+          <div class="entry-item">
+            <div class="entry-meta">
+              <strong style="color:var(--text);">${escapeHtml(e.name)}</strong>
+              ${e.day ? `<span class="day-pill">${escapeHtml(e.day)}</span>` : ""}
+            </div>
+            <div class="tabular" style="font-weight:700;">${formatHalalas(e.amountHalalas)} <span style="font-size:0.75rem;color:var(--text-muted)">ر.س</span></div>
+          </div>
+        `).join("");
+
+        const inHtml = (arc.incoming || []).length === 0
+          ? `<div class="empty-state">لا يوجد</div>`
+          : arc.incoming.map(i => `
+              <div class="transfer-item">
+                <div class="transfer-flow"><span>${escapeHtml(i.name)}</span><span class="transfer-arrow">←</span><span>${escapeHtml(cName)}</span></div>
+                <div class="transfer-amount"><span class="tabular">${formatHalalas(i.amountHalalas)}</span> ر.س</div>
+              </div>
+            `).join("");
+
+        const outHtml = (arc.outgoing || []).length === 0
+          ? `<div class="empty-state">لا يوجد</div>`
+          : arc.outgoing.map(i => `
+              <div class="transfer-item">
+                <div class="transfer-flow"><span>${escapeHtml(cName)}</span><span class="transfer-arrow">←</span><span>${escapeHtml(i.name)}</span></div>
+                <div class="transfer-amount"><span class="tabular">${formatHalalas(i.amountHalalas)}</span> ر.س</div>
+              </div>
+            `).join("");
+
+        el.archiveDetailContainer.innerHTML = `
+          <button id="backArchiveBtn" class="back-btn" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            العودة للأرشيف
+          </button>
+          <div class="hero-card">
+            <div class="hero-badge">اللي يسوي القطة: <strong>${escapeHtml(cName)}</strong></div>
+            <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:6px;">${escapeHtml(arc.title)}</h2>
+            <div class="hero-meta">${formatDateAr(arc.createdAt)} • عدد الأشخاص ${arc.count} • الإجمالي ${formatHalalas(arc.totalHalalas)} ر.س</div>
+            <div class="hero-label">على كل شخص</div>
+            <div class="hero-amount"><span class="tabular">${formatHalalas(arc.shareHalalas)}</span><span class="hero-unit">ر.س</span></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">المصاريف المضافة</h3></div>
+            ${entriesHtml}
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">يدفعون لـ ${escapeHtml(cName)}</h3></div>
+            <div class="transfer-list">${inHtml}</div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">يحوّل لهم ${escapeHtml(cName)}</h3></div>
+            <div class="transfer-list">${outHtml}</div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">ملخص التحويلات</h3></div>
+            <div class="cashflow-rows">
+              <div class="cf-row"><span>إجمالي ما يدفعونه لـ ${escapeHtml(cName)}</span><strong><span class="tabular">${formatHalalas(arc.totalIncoming)}</span> ر.س</strong></div>
+              <div class="cf-row"><span>إجمالي ما يحوّله لهم ${escapeHtml(cName)}</span><strong><span class="tabular">${formatHalalas(arc.totalOutgoing)}</span> ر.س</strong></div>
+              <div class="cf-divider"></div>
+              <div class="cf-row"><span>المتبقي عند ${escapeHtml(cName)}</span><strong><span class="tabular">${formatHalalas(arc.collectorNet)}</span> ر.س</strong></div>
+            </div>
+          </div>
+          <div class="action-bar">
+            <button id="copyArchiveBtn" class="btn-primary btn-lg" type="button">نسخ ملخص القطة</button>
+            ${state.isAdmin ? `<button id="deleteArchiveBtn" class="admin-action-btn danger" style="height:46px;border-radius:var(--radius-md);font-size:0.9rem;" type="button">حذف هذا السجل</button>` : ""}
+          </div>
+        `;
+
+        document.getElementById("backArchiveBtn").addEventListener("click", () => {
+          state.selectedArchiveId = null;
+          renderArchiveView();
+        });
+        document.getElementById("copyArchiveBtn").addEventListener("click", () => {
+          copyText(buildWhatsAppSummary(arc));
+        });
+        const delArcBtn = document.getElementById("deleteArchiveBtn");
+        if (delArcBtn) {
+          delArcBtn.addEventListener("click", () => {
+            openConfirm("حذف هذا السجل", "هل أنت متأكد من حذف هذا الأسبوع المؤرشف نهائيًا؟", "حذف", () => deleteArchive(arc.id));
+          });
+        }
+        return;
+      }
+
+      el.archiveDetailContainer.classList.add("hidden");
+      el.archiveListContainer.classList.remove("hidden");
+
+      if (state.archives.length === 0) {
+        el.archiveListContainer.innerHTML = `<div class="card"><div class="empty-state">لا توجد أسابيع مؤرشفة حاليًا</div></div>`;
+        return;
+      }
+
+      el.archiveListContainer.innerHTML = "";
+      state.archives.forEach(arc => {
+        const card = document.createElement("div");
+        card.className = "archive-card";
+        card.innerHTML = `
+          <div class="archive-top">
+            <div>
+              <div class="archive-title">${escapeHtml(arc.title)}</div>
+              <div class="archive-date">${formatDateAr(arc.createdAt)}</div>
+            </div>
+            <div class="archive-share"><span class="tabular">${formatHalalas(arc.shareHalalas)}</span> ر.س</div>
+          </div>
+          <div class="archive-stats">
+            <span>الإجمالي: <strong class="tabular">${formatHalalas(arc.totalHalalas)}</strong> ر.س</span>
+            <span>الأشخاص: <strong class="tabular">${arc.count}</strong></span>
+            <span>اللي سوى القطة: <strong>${escapeHtml(arc.collectorName)}</strong></span>
+          </div>
+          ${state.isAdmin ? `<div style="margin-top:12px;display:flex;justify-content:flex-end;"><button type="button" class="admin-action-btn danger card-del-arc-btn" style="height:34px;font-size:0.78rem;padding:0 12px;">حذف هذا السجل</button></div>` : ""}
+        `;
+        const delBtn = card.querySelector(".card-del-arc-btn");
+        if (delBtn) {
+          delBtn.addEventListener("click", e => {
+            e.stopPropagation();
+            openConfirm("حذف هذا السجل", `هل تريد حذف "${arc.title}" من الأرشيف نهائيًا؟`, "حذف", () => deleteArchive(arc.id));
+          });
+        }
+        card.addEventListener("click", () => {
+          state.selectedArchiveId = arc.id;
+          renderArchiveView();
+        });
+        el.archiveListContainer.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       أحداث التفاعل (Events)
+       ========================================================================== */
+    el.themeToggleBtn.addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      localStorage.setItem(THEME_KEY, state.theme);
+      applyTheme();
+    });
+
+    el.tabCurrentBtn.addEventListener("click", () => {
+      state.tab = "current";
+      render();
+    });
+
+    el.tabArchiveBtn.addEventListener("click", () => {
+      state.tab = "archive";
+      state.selectedArchiveId = null;
+      render();
+    });
+
+    // Optional day chips
+    el.dayChips.addEventListener("click", e => {
+      const btn = e.target.closest(".day-chip");
+      if (!btn) return;
+      const day = btn.dataset.day;
+      state.selectedDay = state.selectedDay === day ? "" : day;
+      renderDayChips();
+    });
+
+    el.clearDayBtn.addEventListener("click", () => {
+      state.selectedDay = "";
+      renderDayChips();
+    });
+
+    // Enter key behavior: Name -> Amount (if empty) OR submit (if filled)
+    el.nameInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (el.amountInput.value.trim() === "") {
+          el.amountInput.focus();
+        } else {
+          submitAddExpense();
+        }
+      }
+    });
+
+    // Enter key in Amount submits immediately
+    el.amountInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitAddExpense();
+      }
+    });
+
+    async function submitAddExpense() {
+      el.formError.classList.remove("visible");
+
+      const name = cleanDisplayName(el.nameInput.value);
+      const rawAmt = el.amountInput.value.trim();
+
+      if (!name) {
+        el.formErrorText.textContent = "تضيف وش؟ اكتب اسمك أول";
+        el.formError.classList.add("visible");
+        el.nameInput.focus();
+        return;
+      }
+
+      if (rawAmt === "") {
+        el.formErrorText.textContent = "اكتب المبلغ أولًا";
+        el.formError.classList.add("visible");
+        el.amountInput.focus();
+        return;
+      }
+
+      const halalas = parseAmountToHalalas(rawAmt);
+      if (Number.isNaN(halalas) || halalas < 0) {
+        el.formErrorText.textContent = "تأكد من إدخال مبلغ صحيح";
+        el.formError.classList.add("visible");
+        el.amountInput.focus();
+        return;
+      }
+
+      try {
+        await addEntry(name, halalas, state.selectedDay);
+        el.nameInput.value = "";
+        el.amountInput.value = "";
+        state.selectedDay = "";
+        renderDayChips();
+        el.nameInput.focus();
+        showToast(`تمت إضافة دفعة ${name}`);
+      } catch {
+        showToast("تعذّر الحفظ، تأكد من الاتصال");
+      }
+    }
+
+    el.addForm.addEventListener("submit", e => {
+      e.preventDefault();
+      submitAddExpense();
+    });
+
+    // Collector buttons
+    el.collectAbuFahadBtn.addEventListener("click", () => {
+      state.collectorMode = "abuFahad";
+      saveRoomSettings();
+      renderCurrentView();
+    });
+
+    el.collectHighestBtn.addEventListener("click", () => {
+      state.collectorMode = "highest";
+      saveRoomSettings();
+      renderCurrentView();
+    });
+
+    // Switch to highest from Abu Fahad missing alert
+    el.switchToHighestBtn.addEventListener("click", () => {
+      state.collectorMode = "highest";
+      saveRoomSettings();
+      state.showResults = true;
+      renderCurrentView();
+      el.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Calculate button
+    el.calculateBtn.addEventListener("click", () => {
+      el.calcError.classList.remove("visible");
+      const res = computeSettlement();
+      if (res.count === 0) {
+        el.calcErrorText.textContent = "أضف مصروف واحد على الأقل أولًا";
+        el.calcError.classList.add("visible");
+        return;
+      }
+      state.showResults = true;
+      renderCurrentView();
+      if (!res.missingAbuFahad) {
+        el.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    // Rounding toggle
+    el.modeExactBtn.addEventListener("click", () => {
+      state.roundingMode = "exact";
+      saveRoomSettings();
+      renderCurrentView();
+    });
+
+    el.modeHalfBtn.addEventListener("click", () => {
+      state.roundingMode = "half";
+      saveRoomSettings();
+      renderCurrentView();
+    });
+
+    // Copy summary
+    el.copySummaryBtn.addEventListener("click", () => {
+      const res = computeSettlement();
+      if (!res.collector) return;
+      copyText(buildWhatsAppSummary({
+        createdAt: Date.now(),
+        count: res.count,
+        totalHalalas: res.totalHalalas,
+        shareHalalas: res.shareHalalas,
+        collectorName: res.collector.name,
+        collectorPaidHalalas: res.collector.totalHalalas,
+        roundingMode: state.roundingMode,
+        incoming: res.incoming,
+        outgoing: res.outgoing,
+        totalIncoming: res.totalIncoming,
+        totalOutgoing: res.totalOutgoing,
+        collectorNet: res.collectorNet,
+        roundingDiff: res.roundingDiff
+      }));
+    });
+
+    // Admin header button: opens login modal when locked; scrolls to bottom Admin Options panel when unlocked
+    async function lockAdmin() {
+      if (IS_CLOUD && auth && fb) {
+        await fb.signOut(auth);
+      }
+      state.isAdmin = false;
+      showToast("تم الخروج من وضع الأدمن");
+      render();
+    }
+
+    el.adminToggleBtn.addEventListener("click", () => {
+      if (state.isAdmin) {
+        state.tab = "current";
+        render();
+        setTimeout(() => {
+          el.adminPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 50);
+        return;
+      }
+
+      if (IS_CLOUD) {
+        el.adminLoginForm.classList.add("hidden");
+        el.firebaseAuthBox.classList.remove("hidden");
+        el.firebaseAuthError.classList.remove("visible");
+      } else {
+        el.firebaseAuthBox.classList.add("hidden");
+        el.adminLoginForm.classList.remove("hidden");
+        el.adminPasswordInput.value = "";
+        el.adminLoginError.classList.remove("visible");
+        el.adminModeHint.textContent = `الوضع المحلي: كلمة المرور الافتراضية للتجربة هي ${DEFAULT_LOCAL_ADMIN_PASS}.`;
+        setTimeout(() => el.adminPasswordInput.focus(), 100);
+      }
+      el.adminModal.classList.add("open");
+    });
+
+    el.adminLockOutBtn.addEventListener("click", lockAdmin);
+    el.adminCancelBtn.addEventListener("click", () => el.adminModal.classList.remove("open"));
+    el.fbCancelBtn.addEventListener("click", () => el.adminModal.classList.remove("open"));
+    el.adminModal.addEventListener("click", e => {
+      if (e.target === el.adminModal) el.adminModal.classList.remove("open");
+    });
+
+    el.fbGoogleLoginBtn.addEventListener("click", async () => {
+      el.firebaseAuthError.classList.remove("visible");
+      if (!auth || !fb) return;
+      try {
+        const provider = new fb.GoogleAuthProvider();
+        const cred = await fb.signInWithPopup(auth, provider);
+        if (ADMIN_UID && ADMIN_UID !== "REPLACE_WITH_YOUR_FIREBASE_ADMIN_UID" && cred.user.uid !== ADMIN_UID) {
+          await fb.signOut(auth);
+          el.firebaseAuthErrorText.textContent = "هذا الحساب غير مخوّل لدخول الأدمن";
+          el.firebaseAuthError.classList.add("visible");
+          return;
+        }
+        state.isAdmin = true;
+        el.adminModal.classList.remove("open");
+        showToast("تم تفعيل وضع الأدمن");
+        render();
+        setTimeout(() => el.adminPanel.scrollIntoView({ behavior: "smooth", block: "end" }), 120);
+      } catch {
+        el.firebaseAuthErrorText.textContent = "تعذّر تسجيل الدخول بـ Google";
+        el.firebaseAuthError.classList.add("visible");
+      }
+    });
+
+    el.adminLoginForm.addEventListener("submit", e => {
+      e.preventDefault();
+      el.adminLoginError.classList.remove("visible");
+      const pwd = el.adminPasswordInput.value;
+      const localPass = localStorage.getItem(LOCAL_PASS_KEY) || DEFAULT_LOCAL_ADMIN_PASS;
+      if (pwd === localPass) {
+        state.isAdmin = true;
+        el.adminModal.classList.remove("open");
+        showToast("تم تفعيل وضع الأدمن");
+        render();
+        setTimeout(() => el.adminPanel.scrollIntoView({ behavior: "smooth", block: "end" }), 120);
+      } else {
+        el.adminLoginErrorText.textContent = "كلمة المرور غير صحيحة";
+        el.adminLoginError.classList.add("visible");
+      }
+    });
+
+    // Bottom Admin Panel Actions
+    el.tbArchiveResetBtn.addEventListener("click", () => {
+      el.archiveTitleInput.value = "";
+      el.archiveModal.classList.add("open");
+      setTimeout(() => el.archiveTitleInput.focus(), 100);
+    });
+
+    el.archiveCancelBtn.addEventListener("click", () => el.archiveModal.classList.remove("open"));
+    el.archiveModal.addEventListener("click", e => {
+      if (e.target === el.archiveModal) el.archiveModal.classList.remove("open");
+    });
+    el.archiveConfirmBtn.addEventListener("click", async () => {
+      const title = el.archiveTitleInput.value;
+      el.archiveModal.classList.remove("open");
+      await archiveAndReset(title);
+    });
+
+    el.tbResetOnlyBtn.addEventListener("click", () => {
+      openConfirm(
+        "تصفير القطة",
+        "سيتم حذف جميع مصاريف الأسبوع الحالي نهائيًا دون حفظها في الأرشيف. هل أنت متأكد؟",
+        "تصفير القطة",
+        () => resetWithoutArchive()
+      );
+    });
+
+    // Export JSON Backup
+    el.tbExportBtn.addEventListener("click", () => {
+      const backup = {
+        app: "qattat-al-ezba",
+        exportedAt: new Date().toISOString(),
+        entries: state.entries,
+        archives: state.archives,
+        collectorMode: state.collectorMode,
+        roundingMode: state.roundingMode
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `qattat-ezba-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("تم تصدير النسخة الاحتياطية");
+    });
+
+    // Import JSON Backup
+    el.tbImportBtn.addEventListener("click", () => el.importFileInput.click());
+    el.importFileInput.addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (!Array.isArray(data.entries) && !Array.isArray(data.archives)) {
+          showToast("ملف النسخة الاحتياطية غير صالح");
+          return;
+        }
+        if (Array.isArray(data.entries)) state.entries = data.entries;
+        if (Array.isArray(data.archives)) state.archives = data.archives;
+        if (data.collectorMode) state.collectorMode = data.collectorMode;
+        if (data.roundingMode) state.roundingMode = data.roundingMode;
+        saveLocal();
+        render();
+        showToast("تم استيراد النسخة الاحتياطية");
+      } catch {
+        showToast("تعذّر قراءة ملف JSON");
+      } finally {
+        e.target.value = "";
+      }
+    });
+
+    // Edit Entry Modal (Admin)
+    function openEditEntry(entry) {
+      state.editingEntryId = entry.id;
+      el.editNameInput.value = entry.name;
+      el.editAmountInput.value = formatHalalas(entry.amountHalalas).replace(/,/g, "");
+      el.editDayInput.value = entry.day || "";
+      el.editEntryModal.classList.add("open");
+    }
+
+    el.editCancelBtn.addEventListener("click", () => el.editEntryModal.classList.remove("open"));
+    el.editEntryModal.addEventListener("click", e => {
+      if (e.target === el.editEntryModal) el.editEntryModal.classList.remove("open");
+    });
+
+    el.editEntryForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      const id = state.editingEntryId;
+      const name = cleanDisplayName(el.editNameInput.value);
+      const halalas = parseAmountToHalalas(el.editAmountInput.value);
+      const day = el.editDayInput.value;
+      if (!name || Number.isNaN(halalas) || halalas < 0) {
+        showToast("تأكد من الاسم والمبلغ");
+        return;
+      }
+      await updateEntry(id, { name, amountHalalas: halalas, day });
+      el.editEntryModal.classList.remove("open");
+      showToast("تم تعديل المصروف");
+    });
+
+    // Start app
+    initFirebase();
+  </script>
+</body>
+</html>
