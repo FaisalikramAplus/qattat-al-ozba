@@ -3067,4 +3067,945 @@
     function renderCurrentView() {
       const res = computeSettlement();
       el.stripCount.textContent = String(res.count);
-      el.stripTotal.textContent = 
+      el.stripTotal.textContent = formatHalalas(res.totalHalalas);
+      el.stripShare.textContent = formatHalalas(res.shareHalalas);
+      el.entriesTotalBadge.textContent = `${state.entries.length} دفعات`;
+
+      const suggestionMap = new Map();
+      QUICK_MEMBERS.forEach(n => suggestionMap.set(normalizeArabicKey(n), n));
+      res.groups.forEach(g => {
+        if (!suggestionMap.has(g.key)) suggestionMap.set(g.key, g.name);
+      });
+      el.memberSuggestions.innerHTML = Array.from(suggestionMap.values())
+        .map(n => `<option value="${escapeHtml(n)}"></option>`)
+        .join("");
+
+      // Grouped Members List
+      el.memberList.innerHTML = "";
+      if (res.groups.length === 0) {
+        el.memberList.innerHTML = `<div class="empty-state">لا توجد مصاريف مضافة حاليًا — أضف أول دفعة من الأعلى</div>`;
+      } else {
+        res.groups.forEach(g => {
+          const isOpen = state.expandedMembers.has(g.key);
+          const card = document.createElement("div");
+          card.className = "member-card" + (isOpen ? " open" : "");
+
+          const summaryBtn = document.createElement("button");
+          summaryBtn.type = "button";
+          summaryBtn.className = "member-summary";
+          const daysMarkup = g.days.length > 0
+            ? `<div class="days-row">${g.days.map(d => `<span class="day-pill">${escapeHtml(d)}</span>`).join("")}</div>`
+            : "";
+
+          summaryBtn.innerHTML = `
+            <div class="member-info">
+              <div class="member-name-row">
+                <span class="member-name">${escapeHtml(g.name)}</span>
+                <span class="count-chip tabular">${g.entries.length}</span>
+              </div>
+              ${daysMarkup}
+            </div>
+            <div class="member-right">
+              <div class="member-total"><span class="tabular">${formatHalalas(g.totalHalalas)}</span> <span style="font-size:0.74rem;font-weight:400;color:var(--text-muted)">ر.س</span></div>
+              <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+          `;
+          summaryBtn.addEventListener("click", () => {
+            if (state.expandedMembers.has(g.key)) state.expandedMembers.delete(g.key);
+            else state.expandedMembers.add(g.key);
+            renderCurrentView();
+          });
+
+          const details = document.createElement("div");
+          details.className = "member-details";
+          g.entries.forEach(entry => {
+            const row = document.createElement("div");
+            row.className = "entry-item";
+            const dayTag = entry.day ? `<span class="day-pill">${escapeHtml(entry.day)}</span>` : "";
+            row.innerHTML = `
+              <div class="entry-meta">
+                <strong class="tabular" style="color:var(--text);">${formatHalalas(entry.amountHalalas)}</strong>
+                <span>ر.س</span>
+                ${dayTag}
+              </div>
+            `;
+            if (state.isAdmin) {
+              const acts = document.createElement("div");
+              acts.className = "entry-actions";
+
+              const editBtn = document.createElement("button");
+              editBtn.type = "button";
+              editBtn.className = "mini-btn";
+              editBtn.title = "تعديل";
+              editBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
+              editBtn.addEventListener("click", () => openEditEntry(entry));
+
+              const delBtn = document.createElement("button");
+              delBtn.type = "button";
+              delBtn.className = "mini-btn danger";
+              delBtn.title = "حذف";
+              delBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>`;
+              delBtn.addEventListener("click", () => {
+                openConfirm("حذف المصروف", `هل تريد حذف دفعة ${entry.name} (${formatHalalas(entry.amountHalalas)} ر.س)؟`, "حذف", async () => {
+                  try {
+                    await deleteEntry(entry.id);
+                    showToast("تم حذف المصروف");
+                  } catch (err) {
+                    console.error("Delete entry failed:", err);
+                    showToast(err?.code === "permission-denied"
+                      ? "حذف المصاريف متاح لحساب الأدمن فقط"
+                      : "تعذّر حذف المصروف، تأكد من الاتصال");
+                  }
+                });
+              });
+
+              acts.appendChild(editBtn);
+              acts.appendChild(delBtn);
+              row.appendChild(acts);
+            }
+            details.appendChild(row);
+          });
+
+          card.appendChild(summaryBtn);
+          card.appendChild(details);
+          el.memberList.appendChild(card);
+        });
+      }
+
+      // Collector radio cards
+      el.collectAbuFahadBtn.classList.toggle("selected", state.collectorMode === "abuFahad");
+      el.collectHighestBtn.classList.toggle("selected", state.collectorMode === "highest");
+
+      // Show results OR Abu Fahad missing alert
+      if (state.showResults && res.count > 0) {
+        if (res.missingAbuFahad) {
+          el.abuFahadMissingAlert.classList.add("visible");
+          el.resultsSection.classList.add("hidden");
+        } else {
+          el.abuFahadMissingAlert.classList.remove("visible");
+          el.resultsSection.classList.remove("hidden");
+          renderResults(res);
+        }
+      } else {
+        el.abuFahadMissingAlert.classList.remove("visible");
+        el.resultsSection.classList.add("hidden");
+      }
+    }
+
+    function renderResults(res) {
+      const cName = res.collector.name;
+      el.resCollectorName.textContent = cName;
+      el.resShareAmount.textContent = formatHalalas(res.shareHalalas);
+      el.resTotal.textContent = formatHalalas(res.totalHalalas);
+      el.resCount.textContent = String(res.count);
+
+      el.modeExactBtn.classList.toggle("active", !res.isHalf);
+      el.modeHalfBtn.classList.toggle("active", res.isHalf);
+
+      // Tie bar
+      if (state.collectorMode === "highest" && res.tiedMembers.length > 1) {
+        el.tieBar.classList.remove("hidden");
+        el.tiePills.innerHTML = "";
+        res.tiedMembers.forEach(m => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tie-pill" + (m.key === res.collector.key ? " active" : "");
+          btn.textContent = m.name;
+          btn.addEventListener("click", () => {
+            state.tiedCollectorId = m.key;
+            saveRoomSettings();
+            renderCurrentView();
+          });
+          el.tiePills.appendChild(btn);
+        });
+      } else {
+        el.tieBar.classList.add("hidden");
+      }
+
+      // Dynamic titles using actual collector name
+      el.incomingTitle.textContent = `يدفعون لـ ${cName}`;
+      el.outgoingTitle.textContent = `يحوّل لهم ${cName}`;
+
+      // Incoming list
+      el.incomingList.innerHTML = res.incoming.length === 0
+        ? `<div class="empty-state">لا يوجد أشخاص يدفعون لـ ${escapeHtml(cName)}</div>`
+        : res.incoming.map(item => `
+            <div class="transfer-item">
+              <div class="transfer-flow">
+                <span>${escapeHtml(item.name)}</span>
+                <span class="transfer-arrow">←</span>
+                <span>${escapeHtml(cName)}</span>
+              </div>
+              <div class="transfer-amount"><span class="tabular">${formatHalalas(item.amountHalalas)}</span> <span style="font-size:0.78rem;font-weight:500;">ر.س</span></div>
+            </div>
+          `).join("");
+
+      if (res.evenMembers.length > 0) {
+        el.evenNote.textContent = `خالصون (لا لهم ولا عليهم): ${res.evenMembers.join("، ")}`;
+        el.evenNote.classList.remove("hidden");
+      } else {
+        el.evenNote.classList.add("hidden");
+      }
+
+      // Outgoing list
+      el.outgoingList.innerHTML = res.outgoing.length === 0
+        ? `<div class="empty-state">لا يوجد أشخاص يحوّل لهم ${escapeHtml(cName)}</div>`
+        : res.outgoing.map(item => `
+            <div class="transfer-item">
+              <div class="transfer-flow">
+                <span>${escapeHtml(cName)}</span>
+                <span class="transfer-arrow">←</span>
+                <span>${escapeHtml(item.name)}</span>
+              </div>
+              <div class="transfer-amount"><span class="tabular">${formatHalalas(item.amountHalalas)}</span> <span style="font-size:0.78rem;font-weight:500;">ر.س</span></div>
+            </div>
+          `).join("");
+
+      // Transfer Summary (using collectorName everywhere)
+      el.cfTotal.textContent = formatHalalas(res.totalHalalas);
+      el.cfShare.textContent = formatHalalas(res.shareHalalas);
+      el.cfPaidLabel.textContent = `ما دفعه ${cName} مسبقًا`;
+      el.cfPaid.textContent = formatHalalas(res.collector.totalHalalas);
+      el.cfIncomingLabel.textContent = `إجمالي ما يدفعونه لـ ${cName}`;
+      el.cfIncoming.textContent = formatHalalas(res.totalIncoming);
+      el.cfOutgoingLabel.textContent = `إجمالي ما يحوّله لهم ${cName}`;
+      el.cfOutgoing.textContent = formatHalalas(res.totalOutgoing);
+
+      if (res.isHalf && res.roundingDiff !== 0) {
+        const sign = res.roundingDiff > 0 ? "+" : "-";
+        el.cfRoundingDiff.textContent = `${sign}${formatHalalas(Math.abs(res.roundingDiff))}`;
+        el.cfRoundingRow.classList.remove("hidden");
+      } else {
+        el.cfRoundingRow.classList.add("hidden");
+      }
+
+      el.cfRemainingLabel.textContent = `المتبقي عند ${cName}`;
+      el.cfNet.textContent = formatHalalas(res.collectorNet);
+
+      if (res.collectorNet > 0) {
+        el.cfExplanation.textContent = `يبقى عند ${cName} بعد التحويلات ${formatHalalas(res.collectorNet)} ر.س تعويضًا عن الزيادة اللي دفعها مسبقًا.`;
+      } else if (res.collectorNet < 0) {
+        el.cfExplanation.textContent = `يدفع ${cName} من جيبه ${formatHalalas(Math.abs(res.collectorNet))} ر.س لتغطية باقي قطّته.`;
+      } else {
+        el.cfExplanation.textContent = `حساب ${cName} متوازن تمامًا بعد التحويلات.`;
+      }
+    }
+
+    function renderSeasonSummary() {
+      if (!el.seasonSummaryCard) return;
+      const archives = Array.isArray(state.archives) ? state.archives : [];
+      if (archives.length === 0) {
+        el.seasonSummaryCard.innerHTML = `
+          <div class="card-header" style="margin-bottom:6px;">
+            <h3 class="card-title">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg>
+              ملخص الموسم
+            </h3>
+          </div>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin:0;">لا توجد أسابيع مؤرشفة بعد — سيظهر متوسط القطة وأعلى أسبوع ومجموع كل شخص تلقائيًا بعد أول أرشفة.</p>
+        `;
+        return;
+      }
+
+      let grandTotalHalalas = 0;
+      let sumSharesHalalas = 0;
+      let highestWeek = null;
+      const peopleTotals = new Map();
+
+      for (const arc of archives) {
+        const items = Array.isArray(arc.entries) ? arc.entries : [];
+        const weekTotal = Number.isFinite(Number(arc.totalHalalas))
+          ? Number(arc.totalHalalas)
+          : items.reduce((s, e) => s + (Number(e.amountHalalas) || 0), 0);
+        const weekCount = Number(arc.count) || new Set(items.map(e => normalizeArabicKey(e.name))).size || 1;
+        const weekShare = Number.isFinite(Number(arc.shareHalalas))
+          ? Number(arc.shareHalalas)
+          : Math.round(weekTotal / weekCount);
+        const weekTitle = arc.title || (arc.weekNumber ? getWeekArchiveTitle(arc.weekNumber) : "أسبوع مؤرشف");
+
+        grandTotalHalalas += weekTotal;
+        sumSharesHalalas += weekShare;
+        if (!highestWeek || weekTotal > highestWeek.totalHalalas) {
+          highestWeek = { title: weekTitle, totalHalalas: weekTotal };
+        }
+
+        for (const item of items) {
+          const key = normalizeArabicKey(item.name);
+          if (!key) continue;
+          const displayName = MEMBER_KEY_MAP.get(key) || cleanDisplayName(item.name);
+          const prev = peopleTotals.get(key) || { displayName, totalHalalas: 0 };
+          prev.totalHalalas += Number(item.amountHalalas) || 0;
+          peopleTotals.set(key, prev);
+        }
+      }
+
+      const avgWeekTotal = Math.round(grandTotalHalalas / archives.length);
+      const avgWeekShare = Math.round(sumSharesHalalas / archives.length);
+      const rankedPeople = Array.from(peopleTotals.values()).sort((a, b) => b.totalHalalas - a.totalHalalas);
+      const maxPerson = rankedPeople[0]?.totalHalalas || 1;
+      const weekWord = archives.length === 1 ? "أسبوع" : (archives.length === 2 ? "أسبوعين" : "أسابيع");
+
+      const peopleHtml = rankedPeople.length === 0
+        ? `<div class="empty-state" style="padding:12px;">لا توجد تفاصيل مصاريف داخل الأسابيع المؤرشفة.</div>`
+        : rankedPeople.map(p => {
+            const pct = Math.max(4, Math.round((p.totalHalalas / maxPerson) * 100));
+            return `
+              <div>
+                <div class="season-person-head">
+                  <span class="season-person-name">${escapeHtml(p.displayName)}</span>
+                  <span class="season-person-val"><span class="tabular">${formatHalalas(p.totalHalalas)}</span> ر.س</span>
+                </div>
+                <div class="season-bar"><span style="width:${pct}%"></span></div>
+              </div>
+            `;
+          }).join("");
+
+      el.seasonSummaryCard.innerHTML = `
+        <div class="card-header" style="margin-bottom:12px;">
+          <h3 class="card-title">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg>
+            ملخص الموسم
+          </h3>
+          <span class="count-chip tabular">${archives.length} ${weekWord}</span>
+        </div>
+
+        <div class="season-stats-grid">
+          <div class="season-stat-box">
+            <div class="season-stat-label">متوسط مصروف الأسبوع</div>
+            <div class="season-stat-value"><span class="tabular">${formatHalalas(avgWeekTotal)}</span> ر.س</div>
+          </div>
+          <div class="season-stat-box">
+            <div class="season-stat-label">متوسط القطة / شخص</div>
+            <div class="season-stat-value"><span class="tabular">${formatHalalas(avgWeekShare)}</span> ر.س</div>
+          </div>
+          <div class="season-stat-box wide">
+            <div class="season-stat-label">أعلى أسبوع مصروفًا</div>
+            <div class="season-stat-value">${escapeHtml(highestWeek ? highestWeek.title : "—")}</div>
+            <div class="season-stat-sub"><span class="tabular">${highestWeek ? formatHalalas(highestWeek.totalHalalas) : "0"}</span> ر.س &nbsp;•&nbsp; إجمالي الموسم: <span class="tabular">${formatHalalas(grandTotalHalalas)}</span> ر.س</div>
+          </div>
+        </div>
+
+        <div class="season-people-title">مجموع ما دفعه كل شخص عبر الأسابيع المؤرشفة</div>
+        <div class="season-people-list">${peopleHtml}</div>
+      `;
+    }
+
+    function renderArchiveView() {
+      if (state.selectedArchiveId) {
+        const arc = state.archives.find(a => a.id === state.selectedArchiveId);
+        if (!arc) {
+          state.selectedArchiveId = null;
+          renderArchiveView();
+          return;
+        }
+        el.seasonSummaryCard.classList.add("hidden");
+        el.archiveListContainer.classList.add("hidden");
+        el.archiveDetailContainer.classList.remove("hidden");
+
+        const cName = arc.collectorName;
+        const entriesHtml = (arc.entries || []).map(e => `
+          <div class="entry-item">
+            <div class="entry-meta">
+              <strong style="color:var(--text);">${escapeHtml(e.name)}</strong>
+              ${e.day ? `<span class="day-pill">${escapeHtml(e.day)}</span>` : ""}
+            </div>
+            <div class="tabular" style="font-weight:700;">${formatHalalas(e.amountHalalas)} <span style="font-size:0.75rem;color:var(--text-muted)">ر.س</span></div>
+          </div>
+        `).join("");
+
+        const inHtml = (arc.incoming || []).length === 0
+          ? `<div class="empty-state">لا يوجد</div>`
+          : arc.incoming.map(i => `
+              <div class="transfer-item">
+                <div class="transfer-flow"><span>${escapeHtml(i.name)}</span><span class="transfer-arrow">←</span><span>${escapeHtml(cName)}</span></div>
+                <div class="transfer-amount"><span class="tabular">${formatHalalas(i.amountHalalas)}</span> ر.س</div>
+              </div>
+            `).join("");
+
+        const outHtml = (arc.outgoing || []).length === 0
+          ? `<div class="empty-state">لا يوجد</div>`
+          : arc.outgoing.map(i => `
+              <div class="transfer-item">
+                <div class="transfer-flow"><span>${escapeHtml(cName)}</span><span class="transfer-arrow">←</span><span>${escapeHtml(i.name)}</span></div>
+                <div class="transfer-amount"><span class="tabular">${formatHalalas(i.amountHalalas)}</span> ر.س</div>
+              </div>
+            `).join("");
+
+        el.archiveDetailContainer.innerHTML = `
+          <button id="backArchiveBtn" class="back-btn" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            العودة للأرشيف
+          </button>
+          <div class="hero-card">
+            <div class="hero-badge">اللي يسوي القطة: <strong>${escapeHtml(cName)}</strong></div>
+            <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:6px;">${escapeHtml(arc.title)}</h2>
+            <div class="hero-meta">${formatDateAr(arc.createdAt)} • عدد الأشخاص ${arc.count} • الإجمالي ${formatHalalas(arc.totalHalalas)} ر.س</div>
+            <div class="hero-label">على كل شخص</div>
+            <div class="hero-amount"><span class="tabular">${formatHalalas(arc.shareHalalas)}</span><span class="hero-unit">ر.س</span></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">المصاريف المضافة</h3></div>
+            ${entriesHtml}
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">يدفعون لـ ${escapeHtml(cName)}</h3></div>
+            <div class="transfer-list">${inHtml}</div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">يحوّل لهم ${escapeHtml(cName)}</h3></div>
+            <div class="transfer-list">${outHtml}</div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">ملخص التحويلات</h3></div>
+            <div class="cashflow-rows">
+              <div class="cf-row"><span>إجمالي ما يدفعونه لـ ${escapeHtml(cName)}</span><strong><span class="tabular">${formatHalalas(arc.totalIncoming)}</span> ر.س</strong></div>
+              <div class="cf-row"><span>إجمالي ما يحوّله لهم ${escapeHtml(cName)}</span><strong><span class="tabular">${formatHalalas(arc.totalOutgoing)}</span> ر.س</strong></div>
+              <div class="cf-divider"></div>
+              <div class="cf-row"><span>المتبقي عند ${escapeHtml(cName)}</span><strong><span class="tabular">${formatHalalas(arc.collectorNet)}</span> ر.س</strong></div>
+            </div>
+          </div>
+          <div class="action-bar">
+            <button id="copyArchiveBtn" class="btn-primary btn-lg" type="button">نسخ ملخص القطة</button>
+            ${state.isAdmin ? `<button id="deleteArchiveBtn" class="admin-action-btn danger" style="height:46px;border-radius:var(--radius-md);font-size:0.9rem;" type="button">حذف هذا السجل</button>` : ""}
+          </div>
+        `;
+
+        document.getElementById("backArchiveBtn").addEventListener("click", () => {
+          state.selectedArchiveId = null;
+          renderArchiveView();
+        });
+        document.getElementById("copyArchiveBtn").addEventListener("click", () => {
+          copyText(buildWhatsAppSummary(arc));
+        });
+        const delArcBtn = document.getElementById("deleteArchiveBtn");
+        if (delArcBtn) {
+          delArcBtn.addEventListener("click", () => {
+            openConfirm("حذف هذا السجل", "هل أنت متأكد من حذف هذا الأسبوع المؤرشف نهائيًا؟", "حذف", () => deleteArchive(arc.id));
+          });
+        }
+        return;
+      }
+
+      el.archiveDetailContainer.classList.add("hidden");
+      el.seasonSummaryCard.classList.remove("hidden");
+      el.archiveListContainer.classList.remove("hidden");
+      renderSeasonSummary();
+
+      if (state.archives.length === 0) {
+        el.archiveListContainer.innerHTML = `<div class="card"><div class="empty-state">لا توجد أسابيع مؤرشفة حاليًا</div></div>`;
+        return;
+      }
+
+      el.archiveListContainer.innerHTML = "";
+      state.archives.forEach(arc => {
+        const card = document.createElement("div");
+        card.className = "archive-card";
+        card.innerHTML = `
+          <div class="archive-top">
+            <div>
+              <div class="archive-title">${escapeHtml(arc.title)}</div>
+              <div class="archive-date">${formatDateAr(arc.createdAt)}</div>
+            </div>
+            <div class="archive-share"><span class="tabular">${formatHalalas(arc.shareHalalas)}</span> ر.س</div>
+          </div>
+          <div class="archive-stats">
+            <span>الإجمالي: <strong class="tabular">${formatHalalas(arc.totalHalalas)}</strong> ر.س</span>
+            <span>الأشخاص: <strong class="tabular">${arc.count}</strong></span>
+            <span>اللي سوى القطة: <strong>${escapeHtml(arc.collectorName)}</strong></span>
+          </div>
+          ${state.isAdmin ? `<div style="margin-top:12px;display:flex;justify-content:flex-end;"><button type="button" class="admin-action-btn danger card-del-arc-btn" style="height:34px;font-size:0.78rem;padding:0 12px;">حذف هذا السجل</button></div>` : ""}
+        `;
+        const delBtn = card.querySelector(".card-del-arc-btn");
+        if (delBtn) {
+          delBtn.addEventListener("click", e => {
+            e.stopPropagation();
+            openConfirm("حذف هذا السجل", `هل تريد حذف "${arc.title}" من الأرشيف نهائيًا؟`, "حذف", () => deleteArchive(arc.id));
+          });
+        }
+        card.addEventListener("click", () => {
+          state.selectedArchiveId = arc.id;
+          renderArchiveView();
+        });
+        el.archiveListContainer.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       أحداث التفاعل (Events)
+       ========================================================================== */
+    el.themeToggleBtn.addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      localStorage.setItem(THEME_KEY, state.theme);
+      applyTheme();
+    });
+
+    el.tabCurrentBtn.addEventListener("click", () => {
+      state.tab = "current";
+      render();
+    });
+
+    el.tabArchiveBtn.addEventListener("click", () => {
+      state.tab = "archive";
+      state.selectedArchiveId = null;
+      render();
+    });
+
+    // Optional day chips
+    el.dayChips.addEventListener("click", e => {
+      const btn = e.target.closest(".day-chip");
+      if (!btn) return;
+      const day = btn.dataset.day;
+      state.selectedDay = state.selectedDay === day ? "" : day;
+      renderDayChips();
+    });
+
+    el.clearDayBtn.addEventListener("click", () => {
+      state.selectedDay = "";
+      renderDayChips();
+    });
+
+    // Quick members selection (delegated once)
+    el.quickMembersBar.addEventListener("click", e => {
+      const btn = e.target.closest(".member-chip");
+      if (!btn) return;
+      el.nameInput.value = btn.dataset.name;
+      el.formError.classList.remove("visible");
+      renderQuickMembers();
+      el.amountInput.focus();
+    });
+
+    el.nameInput.addEventListener("input", () => {
+      renderQuickMembers();
+    });
+
+    // Enter key behavior: Name -> Amount (if empty) OR submit (if filled)
+    el.nameInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (el.amountInput.value.trim() === "") {
+          el.amountInput.focus();
+        } else {
+          submitAddExpense();
+        }
+      }
+    });
+
+    // Enter key in Amount submits immediately
+    el.amountInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitAddExpense();
+      }
+    });
+
+    async function submitAddExpense() {
+      el.formError.classList.remove("visible");
+
+      const name = cleanDisplayName(el.nameInput.value);
+      const rawAmt = el.amountInput.value.trim();
+
+      if (!name) {
+        el.formErrorText.textContent = "تضيف وش؟ اكتب اسمك أول";
+        el.formError.classList.add("visible");
+        el.nameInput.focus();
+        return;
+      }
+
+      if (rawAmt === "") {
+        el.formErrorText.textContent = "اكتب المبلغ أولًا";
+        el.formError.classList.add("visible");
+        el.amountInput.focus();
+        return;
+      }
+
+      const halalas = parseAmountToHalalas(rawAmt);
+      if (Number.isNaN(halalas) || halalas < 0) {
+        el.formErrorText.textContent = "تأكد من إدخال مبلغ صحيح";
+        el.formError.classList.add("visible");
+        el.amountInput.focus();
+        return;
+      }
+
+      try {
+        await addEntry(name, halalas, state.selectedDay);
+        el.nameInput.value = "";
+        el.amountInput.value = "";
+        state.selectedDay = "";
+        renderDayChips();
+        renderQuickMembers();
+        el.nameInput.focus();
+        showToast(`تمت إضافة دفعة ${name}`);
+      } catch (err) {
+        console.error("Add entry failed:", err);
+        const code = err?.code || "";
+        if (code === "permission-denied") {
+          if (roomId.length < 12) {
+            showToast("كود الغرفة في الرابط أقصر من 12 حرفًا");
+          } else if (halalas === 0 && !state.isAdmin) {
+            showToast("إضافة مبلغ 0 متاحة للأدمن فقط");
+          } else {
+            showToast("رفض السيرفر الحفظ — تحقق من صلاحيات الغرفة أو رابط ?room=");
+          }
+        } else if (code === "unavailable") {
+          showToast("لا يوجد اتصال بخادم البيانات حاليًا");
+        } else if (code === "invalid-argument") {
+          showToast("قيمة غير صالحة — تحقق من الاسم والمبلغ");
+        } else {
+          showToast("تعذّر الحفظ، تأكد من الاتصال");
+        }
+      }
+    }
+
+    el.addForm.addEventListener("submit", e => {
+      e.preventDefault();
+      submitAddExpense();
+    });
+
+    // Collector buttons
+    el.collectAbuFahadBtn.addEventListener("click", () => {
+      state.collectorMode = "abuFahad";
+      saveRoomSettings();
+      renderCurrentView();
+    });
+
+    el.collectHighestBtn.addEventListener("click", () => {
+      state.collectorMode = "highest";
+      saveRoomSettings();
+      renderCurrentView();
+    });
+
+    // Switch to highest from Abu Fahad missing alert
+    el.switchToHighestBtn.addEventListener("click", () => {
+      state.collectorMode = "highest";
+      saveRoomSettings();
+      state.showResults = true;
+      renderCurrentView();
+      el.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Calculate button
+    el.calculateBtn.addEventListener("click", () => {
+      el.calcError.classList.remove("visible");
+      const res = computeSettlement();
+      if (res.count === 0) {
+        el.calcErrorText.textContent = "أضف مصروف واحد على الأقل أولًا";
+        el.calcError.classList.add("visible");
+        return;
+      }
+      state.showResults = true;
+      renderCurrentView();
+      if (!res.missingAbuFahad) {
+        el.resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+
+    // Rounding toggle
+    el.modeExactBtn.addEventListener("click", () => {
+      state.roundingMode = "exact";
+      saveRoomSettings();
+      renderCurrentView();
+    });
+
+    el.modeHalfBtn.addEventListener("click", () => {
+      state.roundingMode = "half";
+      saveRoomSettings();
+      renderCurrentView();
+    });
+
+    // Copy summary
+    el.copySummaryBtn.addEventListener("click", () => {
+      const res = computeSettlement();
+      if (!res.collector) return;
+      copyText(buildWhatsAppSummary({
+        weekNumber: getCurrentWeekNumber(),
+        title: getWeekArchiveTitle(getCurrentWeekNumber()),
+        createdAt: Date.now(),
+        count: res.count,
+        totalHalalas: res.totalHalalas,
+        shareHalalas: res.shareHalalas,
+        collectorName: res.collector.name,
+        collectorPaidHalalas: res.collector.totalHalalas,
+        roundingMode: state.roundingMode,
+        incoming: res.incoming,
+        outgoing: res.outgoing,
+        totalIncoming: res.totalIncoming,
+        totalOutgoing: res.totalOutgoing,
+        collectorNet: res.collectorNet,
+        roundingDiff: res.roundingDiff
+      }));
+    });
+
+    // Admin header button: opens login modal when locked; scrolls to bottom Admin Options panel when unlocked
+    async function lockAdmin() {
+      if (IS_CLOUD && auth && fb) {
+        await fb.signOut(auth);
+      }
+      state.isAdmin = false;
+      showToast("تم الخروج من وضع الأدمن");
+      render();
+    }
+
+    el.adminToggleBtn.addEventListener("click", () => {
+      if (state.isAdmin) {
+        state.tab = "current";
+        render();
+        setTimeout(() => {
+          el.adminPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 50);
+        return;
+      }
+
+      if (IS_CLOUD) {
+        el.adminLoginForm.classList.add("hidden");
+        el.firebaseAuthBox.classList.remove("hidden");
+        el.firebaseAuthError.classList.remove("visible");
+      } else {
+        el.firebaseAuthBox.classList.add("hidden");
+        el.adminLoginForm.classList.remove("hidden");
+        el.adminPasswordInput.value = "";
+        el.adminLoginError.classList.remove("visible");
+        el.adminModeHint.textContent = `الوضع المحلي: كلمة المرور الافتراضية للتجربة هي ${DEFAULT_LOCAL_ADMIN_PASS}.`;
+        setTimeout(() => el.adminPasswordInput.focus(), 100);
+      }
+      el.adminModal.classList.add("open");
+    });
+
+    el.adminLockOutBtn.addEventListener("click", lockAdmin);
+    el.adminCancelBtn.addEventListener("click", () => el.adminModal.classList.remove("open"));
+    el.fbCancelBtn.addEventListener("click", () => el.adminModal.classList.remove("open"));
+    el.adminModal.addEventListener("click", e => {
+      if (e.target === el.adminModal) el.adminModal.classList.remove("open");
+    });
+
+    el.fbGoogleLoginBtn.addEventListener("click", async () => {
+      el.firebaseAuthError.classList.remove("visible");
+      if (!auth || !fb) return;
+      try {
+        const provider = new fb.GoogleAuthProvider();
+        const cred = await fb.signInWithPopup(auth, provider);
+        if (ADMIN_UID && ADMIN_UID !== "REPLACE_WITH_YOUR_FIREBASE_ADMIN_UID" && cred.user.uid !== ADMIN_UID) {
+          await fb.signOut(auth);
+          el.firebaseAuthErrorText.textContent = "هذا الحساب غير مخوّل لدخول الأدمن";
+          el.firebaseAuthError.classList.add("visible");
+          return;
+        }
+        state.isAdmin = true;
+        el.adminModal.classList.remove("open");
+        showToast("تم تفعيل وضع الأدمن");
+        render();
+        setTimeout(() => el.adminPanel.scrollIntoView({ behavior: "smooth", block: "end" }), 120);
+      } catch {
+        el.firebaseAuthErrorText.textContent = "تعذّر تسجيل الدخول بـ Google";
+        el.firebaseAuthError.classList.add("visible");
+      }
+    });
+
+    el.adminLoginForm.addEventListener("submit", e => {
+      e.preventDefault();
+      el.adminLoginError.classList.remove("visible");
+      const pwd = el.adminPasswordInput.value;
+      const localPass = localStorage.getItem(LOCAL_PASS_KEY) || DEFAULT_LOCAL_ADMIN_PASS;
+      if (pwd === localPass) {
+        state.isAdmin = true;
+        el.adminModal.classList.remove("open");
+        showToast("تم تفعيل وضع الأدمن");
+        render();
+        setTimeout(() => el.adminPanel.scrollIntoView({ behavior: "smooth", block: "end" }), 120);
+      } else {
+        el.adminLoginErrorText.textContent = "كلمة المرور غير صحيحة";
+        el.adminLoginError.classList.add("visible");
+      }
+    });
+
+    // Week Badge (Admin clicks to edit current week number)
+    el.weekBadgeBtn.addEventListener("click", () => {
+      if (!state.isAdmin) return;
+      el.weekModalInput.value = String(getCurrentWeekNumber());
+      el.weekModal.classList.add("open");
+      setTimeout(() => {
+        el.weekModalInput.focus();
+        el.weekModalInput.select();
+      }, 100);
+    });
+
+    el.weekModalCancelBtn.addEventListener("click", () => el.weekModal.classList.remove("open"));
+    el.weekModal.addEventListener("click", e => {
+      if (e.target === el.weekModal) el.weekModal.classList.remove("open");
+    });
+    el.weekModalForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      const ok = await saveWeekNumber(el.weekModalInput.value);
+      if (ok) el.weekModal.classList.remove("open");
+    });
+
+    el.saveWeekBtn.addEventListener("click", () => saveWeekNumber(el.adminWeekInput.value));
+    el.adminWeekInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        saveWeekNumber(el.adminWeekInput.value);
+      }
+    });
+
+    // Bottom Admin Panel Actions
+    el.tbArchiveResetBtn.addEventListener("click", () => {
+      const currentWeek = getCurrentWeekNumber();
+      el.archiveTitleInput.value = getWeekArchiveTitle(currentWeek);
+      el.archiveTitleInput.placeholder = getWeekArchiveTitle(currentWeek);
+      if (el.archiveNextWeekHint) {
+        el.archiveNextWeekHint.textContent = `سيُحفظ بعنوان «${el.archiveTitleInput.value}»، وبعد التأكيد سيزيد رقم الأسبوع تلقائيًا إلى ${currentWeek + 1}.`;
+      }
+      el.archiveModal.classList.add("open");
+      setTimeout(() => {
+        el.archiveTitleInput.focus();
+        el.archiveTitleInput.select();
+      }, 100);
+    });
+
+    el.archiveCancelBtn.addEventListener("click", () => el.archiveModal.classList.remove("open"));
+    el.archiveModal.addEventListener("click", e => {
+      if (e.target === el.archiveModal) el.archiveModal.classList.remove("open");
+    });
+    el.archiveConfirmBtn.addEventListener("click", async () => {
+      const title = el.archiveTitleInput.value;
+      el.archiveModal.classList.remove("open");
+      await archiveAndReset(title);
+    });
+
+    el.tbResetOnlyBtn.addEventListener("click", () => {
+      openConfirm(
+        "تصفير القطة",
+        "سيتم حذف جميع مصاريف الأسبوع الحالي نهائيًا دون حفظها في الأرشيف. هل أنت متأكد؟",
+        "تصفير القطة",
+        () => resetWithoutArchive()
+      );
+    });
+
+    // Export JSON Backup (includes current week number, room ID, entries, and full archive)
+    el.tbExportBtn.addEventListener("click", () => {
+      const week = getCurrentWeekNumber();
+      const datePart = new Date().toISOString().slice(0, 10);
+      const backup = {
+        app: "qattat-al-ezba",
+        version: 5,
+        exportedAt: new Date().toISOString(),
+        roomId,
+        weekNumber: week,
+        collectorMode: state.collectorMode,
+        tiedCollectorId: state.tiedCollectorId || null,
+        roundingMode: state.roundingMode,
+        entries: state.entries,
+        archives: state.archives
+      };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `qattat-ezba-week-${week}-${datePart}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("تم تصدير النسخة الاحتياطية");
+    });
+
+    // Import JSON Backup (supports both Cloud Firestore restore for admin and Local mode)
+    el.tbImportBtn.addEventListener("click", () => el.importFileInput.click());
+    el.importFileInput.addEventListener("change", async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (!Array.isArray(data.entries) && !Array.isArray(data.archives)) {
+          showToast("ملف النسخة الاحتياطية غير صالح");
+          return;
+        }
+        const applyImport = async () => {
+          if (IS_CLOUD && db && fb) {
+            try {
+              await restoreBackupToCloud(data);
+              if (data.weekNumber !== undefined) state.weekNumber = sanitizeWeekNumber(data.weekNumber);
+              if (data.collectorMode) state.collectorMode = data.collectorMode;
+              if (data.tiedCollectorId !== undefined) state.tiedCollectorId = data.tiedCollectorId || null;
+              if (data.roundingMode) state.roundingMode = data.roundingMode;
+              render();
+              showToast("تم استيراد النسخة الاحتياطية ومزامنتها سحابيًا");
+            } catch (err) {
+              console.error("Cloud import failed:", err);
+              showToast(err?.code === "permission-denied"
+                ? "استيراد النسخة السحابية متاح لحساب الأدمن فقط"
+                : "تعذّرت استعادة النسخة سحابيًا، تأكد من الاتصال");
+            }
+          } else {
+            if (Array.isArray(data.entries)) state.entries = data.entries;
+            if (Array.isArray(data.archives)) state.archives = data.archives;
+            if (data.weekNumber !== undefined) state.weekNumber = sanitizeWeekNumber(data.weekNumber);
+            if (data.collectorMode) state.collectorMode = data.collectorMode;
+            if (data.tiedCollectorId !== undefined) state.tiedCollectorId = data.tiedCollectorId || null;
+            if (data.roundingMode) state.roundingMode = data.roundingMode;
+            saveLocal();
+            render();
+            showToast("تم استيراد النسخة الاحتياطية");
+          }
+        };
+
+        if (IS_CLOUD) {
+          const eCount = Array.isArray(data.entries) ? data.entries.length : state.entries.length;
+          const aCount = Array.isArray(data.archives) ? data.archives.length : state.archives.length;
+          openConfirm(
+            "استعادة النسخة الاحتياطية",
+            `سيتم استبدال بيانات الغرفة الحالية على السحابة بمحتوى الملف (${eCount} مصاريف، ${aCount} أسابيع مؤرشفة). هل تريد المتابعة؟`,
+            "استعادة الآن",
+            applyImport
+          );
+        } else {
+          await applyImport();
+        }
+      } catch {
+        showToast("تعذّر قراءة ملف JSON");
+      } finally {
+        e.target.value = "";
+      }
+    });
+
+    // Edit Entry Modal (Admin)
+    function openEditEntry(entry) {
+      state.editingEntryId = entry.id;
+      el.editNameInput.value = entry.name;
+      el.editAmountInput.value = formatHalalas(entry.amountHalalas).replace(/,/g, "");
+      el.editDayInput.value = entry.day || "";
+      el.editEntryModal.classList.add("open");
+    }
+
+    el.editCancelBtn.addEventListener("click", () => el.editEntryModal.classList.remove("open"));
+    el.editEntryModal.addEventListener("click", e => {
+      if (e.target === el.editEntryModal) el.editEntryModal.classList.remove("open");
+    });
+
+    el.editEntryForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      const id = state.editingEntryId;
+      const name = cleanDisplayName(el.editNameInput.value);
+      const halalas = parseAmountToHalalas(el.editAmountInput.value);
+      const day = el.editDayInput.value;
+      if (!name || Number.isNaN(halalas) || halalas < 0) {
+        showToast("تأكد من الاسم والمبلغ");
+        return;
+      }
+      try {
+        await updateEntry(id, { name, amountHalalas: halalas, day });
+        el.editEntryModal.classList.remove("open");
+        showToast("تم تعديل المصروف");
+      } catch (err) {
+        console.error("Update entry failed:", err);
+        showToast(err?.code === "permission-denied"
+          ? "تعديل المصاريف متاح لحساب الأدمن فقط"
+          : "تعذّر حفظ التعديل، تأكد من الاتصال");
+      }
+    });
+
+    // Start app
+    initFirebase();
+  </script>
+</body>
+</html>
